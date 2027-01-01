@@ -2,16 +2,18 @@
 
 **Adrien Portier** · Master's student in Actuarial Science, UCLouvain, Belgium
 
-[![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/calibrated-lsv-uniqueness.pdf) [![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5975--0419-A6CE39.svg)](https://orcid.org/0009-0008-5975-0419)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/lsv-uniqueness-in-law.pdf) [![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5975--0419-A6CE39.svg)](https://orcid.org/0009-0008-5975-0419)
 
-The law of a calibrated local-stochastic volatility model enters its own equation through a conditional expectation. Vanilla prices determine the prices of path-dependent options only if this equation has one solution. The [paper](paper/calibrated-lsv-uniqueness.pdf) proves uniqueness in law in two cases, for a volatility that need not be Markovian and for every ratio between its bounds.
+The law of a calibrated local-stochastic volatility model enters its own equation through a conditional expectation. Vanilla prices determine the prices of path-dependent options only if this equation has one solution. The [paper](paper/lsv-uniqueness-in-law.pdf) proves uniqueness in law in two cases, for a volatility that need not be Markovian and for every ratio between its bounds.
 
 ## Two companion papers
 
 | Paper | Question | Result |
 | :--- | :--- | :--- |
-| [Convergence of the particle method](https://github.com/AdrienPortier/lsv-particle-convergence) | Does a solution exist, and does the particle method find it? | Solutions exist, and the method converges to the set of all solutions. |
-| This paper | Is there only one solution? | Yes, in the two cases below. The model then exists, is unique, depends continuously on the market local volatility, and is the limit of the particle method (Theorem 1.7). |
+| [Convergence of the Particle Method](https://github.com/AdrienPortier/lsv-particle-convergence) | Does a solution exist, and does the particle method find it? | Solutions exist, and the method converges to the set of all solutions. |
+| **This paper:** Uniqueness in Law | Is there only one solution? | Yes, for a volatility updated at fixed dates, and in continuous time after a first period with deterministic volatility, under the conditions of the paper. |
+
+In the cases of the uniqueness paper, the calibrated model therefore exists, is unique, depends continuously on the market local volatility, and is the limit of the particle method. Both papers assume a known initial price and a market local volatility that is Hölder continuous, bounded and bounded away from zero, and both allow a volatility that is not Markovian.
 
 ## Scope of the results
 
@@ -21,11 +23,23 @@ The law of a calibrated local-stochastic volatility model enters its own equatio
 | Continuous time (Theorem 1.3) | Two positive bounds with an arbitrary ratio. Diffusions, jump processes and rough volatilities. Deterministic during a first period, which may be arbitrarily short. | $\vert\rho\vert<1$ |
 | Regularity (Theorem 1.2) | As in continuous time, without the first period. At positive times, the conditional law of the volatility given the price is Hölder continuous in every solution. | every $\rho\in[-1,1]$ |
 
-The initial price is known, and the market local volatility is Hölder continuous, bounded and bounded away from zero. Uniqueness remains open in general for a volatility without bounds and, in continuous time, for $\vert\rho\vert=1$ and for a volatility that moves from the initial time on.
+Uniqueness remains open in general for a volatility without bounds and, in continuous time, for $\vert\rho\vert=1$ and for a volatility that moves from the initial time on.
 
-## Illustration
+## Numerical illustration
 
-Figure 2 of the paper starts a fixed-point iteration from two opposite guesses. The data of the figure are in [data/](data/). With Python 3.12, one value of the correlation takes about one minute:
+A fixed-point iteration is started from two opposite guesses for the conditional variance. The table gives the largest difference between the two results at the final time, over the central 99% of the prices.
+
+| Correlation | After 1 iteration | After 3 iterations | After 6 iterations | After 9 iterations |
+| :--- | ---: | ---: | ---: | ---: |
+| −1 | 8.91 | 2.25 | 0.0224 | 0.00009 |
+| −0.7 | 8.39 | 1.63 | 0.0094 | 0.00009 |
+| 1 | 8.22 | 1.23 | 0.0089 | 0.00002 |
+
+The two sequences meet. This is an observation for one discretized model, and the paper does not prove that the iteration converges. See [Figure 2](paper/lsv-uniqueness-in-law.pdf#page=32).
+
+## Reproducing the results
+
+From the repository root, use Python 3.12. One value of the correlation takes about one minute. The result is written to `rebuilt-picard_-0.7.json` and can be compared with the file in [data/](data/).
 
 ~~~bash
 python -m pip install -r code/requirements.txt
