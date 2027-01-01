@@ -3,6 +3,13 @@ message: "If you use this manuscript or its numerical results, please cite this 
 title: "Uniqueness in law for calibrated local-stochastic volatility models"
 type: software
 doi: "10.5281/zenodo.25858448"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25858448"
+    description: "Zenodo record"
+  - type: url
+    value: "https://hexagonmath.org/2701.00240v1"
+    description: "Hexagon preprint 2701.00240v1"
 authors:
   - family-names: Portier
     given-names: Adrien
