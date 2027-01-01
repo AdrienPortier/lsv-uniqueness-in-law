@@ -2,10 +2,10 @@ cff-version: 1.2.0
 message: "If you use this manuscript or its numerical results, please cite this repository."
 title: "Uniqueness in law for calibrated local-stochastic volatility models"
 type: software
-doi: "10.5281/zenodo.25858448"
+doi: "10.5281/zenodo.25858559"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25858448"
+    value: "10.5281/zenodo.25858559"
     description: "Zenodo record"
   - type: url
     value: "https://hexagonmath.org/2701.00240v1"

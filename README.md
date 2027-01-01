@@ -2,7 +2,7 @@
 
 **Adrien Portier** · Master's student in Actuarial Science, UCLouvain, Belgium
 
-[![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/lsv-uniqueness-in-law.pdf) [![Hexagon](https://img.shields.io/badge/Hexagon-2701.00240v1-0d7a72.svg)](https://hexagonmath.org/2701.00240v1) [![Zenodo](https://zenodo.org/badge/DOI/10.5281/zenodo.25858448.svg)](https://doi.org/10.5281/zenodo.25858448) [![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5975--0419-A6CE39.svg)](https://orcid.org/0009-0008-5975-0419)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/lsv-uniqueness-in-law.pdf) [![Hexagon](https://img.shields.io/badge/Hexagon-2701.00240v1-0d7a72.svg)](https://hexagonmath.org/2701.00240v1) [![Zenodo](https://zenodo.org/badge/DOI/10.5281/zenodo.25858559.svg)](https://doi.org/10.5281/zenodo.25858559) [![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5975--0419-A6CE39.svg)](https://orcid.org/0009-0008-5975-0419)
 
 The law of a calibrated local-stochastic volatility model enters its own equation through a conditional expectation. Vanilla prices determine the prices of path-dependent options only if this equation has one solution. The [paper](paper/lsv-uniqueness-in-law.pdf) proves uniqueness in law in two cases, for a volatility that need not be Markovian and for every ratio between its bounds.
 
@@ -11,7 +11,7 @@ The law of a calibrated local-stochastic volatility model enters its own equatio
 | Paper | Question | Result | Preprint |
 | :--- | :--- | :--- | :--- |
 | [Convergence of the Particle Method](https://github.com/AdrienPortier/lsv-particle-convergence) | Does a solution exist, and does the particle method find it? | Solutions exist, and the method converges to the set of all solutions. | [Hexagon](https://hexagonmath.org/2701.00245v1)<br>[Zenodo](https://doi.org/10.5281/zenodo.25858454) |
-| **This paper:** Uniqueness in Law | Is there only one solution? | Yes, for a volatility updated at fixed dates, and in continuous time after a first period with deterministic volatility, under the conditions of the paper. | [Hexagon](https://hexagonmath.org/2701.00240v1)<br>[Zenodo](https://doi.org/10.5281/zenodo.25858448) |
+| **This paper:** Uniqueness in Law | Is there only one solution? | Yes, for a volatility updated at fixed dates, and in continuous time after a first period with deterministic volatility, under the conditions of the paper. | [Hexagon](https://hexagonmath.org/2701.00240v1)<br>[Zenodo](https://doi.org/10.5281/zenodo.25858559) |
 
 In the cases of the uniqueness paper, the calibrated model therefore exists, is unique, depends continuously on the market local volatility, and is the limit of the particle method. Both papers assume a known initial price and a market local volatility that is Hölder continuous, bounded and bounded away from zero, and both allow a volatility that is not Markovian.
 
