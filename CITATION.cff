@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or its numerical results, please cite this repository."
+title: "Uniqueness in law for calibrated local-stochastic volatility models"
+type: software
+authors:
+  - family-names: Portier
+    given-names: Adrien
+    affiliation: "UCLouvain, Belgium"
+    orcid: "https://orcid.org/0009-0008-5975-0419"
+repository-code: "https://github.com/AdrienPortier/calibrated-lsv-uniqueness"
+keywords:
+  - local-stochastic volatility
+  - uniqueness in law
+  - calibration
+  - conditional expectation
+  - McKean-Vlasov equations
+  - rough volatility
