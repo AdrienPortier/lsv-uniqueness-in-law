@@ -1,7 +1,16 @@
 cff-version: 1.2.0
-message: "If you use this manuscript or its numerical results, please cite this repository."
-title: "Uniqueness in law for calibrated local-stochastic volatility models"
+message: "If you use this work, please cite the preprint below."
+title: "Uniqueness in Law for Calibrated Local-Stochastic Volatility Models"
 type: software
+authors:
+  - family-names: Portier
+    given-names: Adrien
+    affiliation: "UCLouvain, Belgium"
+    orcid: "https://orcid.org/0009-0008-5975-0419"
+date-released: "2027-01-01"
+license: Apache-2.0
+repository-code: "https://github.com/AdrienPortier/lsv-uniqueness-in-law"
+url: "https://hexagonmath.org/2701.00240v1"
 doi: "10.5281/zenodo.25858559"
 identifiers:
   - type: doi
@@ -10,16 +19,23 @@ identifiers:
   - type: url
     value: "https://hexagonmath.org/2701.00240v1"
     description: "Hexagon preprint 2701.00240v1"
-authors:
-  - family-names: Portier
-    given-names: Adrien
-    affiliation: "UCLouvain, Belgium"
-    orcid: "https://orcid.org/0009-0008-5975-0419"
-repository-code: "https://github.com/AdrienPortier/lsv-uniqueness-in-law"
 keywords:
-  - local-stochastic volatility
-  - uniqueness in law
+  - local stochastic volatility
   - calibration
-  - conditional expectation
-  - McKean-Vlasov equations
+  - mckean vlasov
+  - quantitative finance
   - rough volatility
+  - uniqueness
+preferred-citation:
+  type: generic
+  title: "Uniqueness in Law for Calibrated Local-Stochastic Volatility Models"
+  authors:
+    - family-names: Portier
+      given-names: Adrien
+      affiliation: "UCLouvain, Belgium"
+      orcid: "https://orcid.org/0009-0008-5975-0419"
+  year: 2027
+  month: 1
+  doi: "10.5281/zenodo.25858559"
+  url: "https://hexagonmath.org/2701.00240v1"
+  notes: "Preprint, Hexagon 2701.00240v1"

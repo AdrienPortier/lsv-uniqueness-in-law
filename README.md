@@ -2,7 +2,12 @@
 
 **Adrien Portier** · Master's student in Actuarial Science, UCLouvain, Belgium
 
-[![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/lsv-uniqueness-in-law.pdf) [![Hexagon](https://img.shields.io/badge/Hexagon-2701.00240v1-0d7a72.svg)](https://hexagonmath.org/2701.00240v1) [![Zenodo](https://zenodo.org/badge/DOI/10.5281/zenodo.25858559.svg)](https://doi.org/10.5281/zenodo.25858559) [![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5975--0419-A6CE39.svg)](https://orcid.org/0009-0008-5975-0419)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/lsv-uniqueness-in-law.pdf)
+[![Hexagon](https://img.shields.io/badge/Hexagon-2701.00240v1-0d7a72.svg)](https://hexagonmath.org/2701.00240v1)
+[![Zenodo](https://zenodo.org/badge/DOI/10.5281/zenodo.25858559.svg)](https://doi.org/10.5281/zenodo.25858559)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5975--0419-A6CE39.svg)](https://orcid.org/0009-0008-5975-0419)
+[![Code license: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-blue.svg)](LICENSE)
+[![Paper license: CC BY 4.0](https://img.shields.io/badge/Paper_license-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 The law of a calibrated local-stochastic volatility model enters its own equation through a conditional expectation. Vanilla prices determine the prices of path-dependent options only if this equation has one solution. The [paper](paper/lsv-uniqueness-in-law.pdf) proves uniqueness in law in two cases, for a volatility that need not be Markovian and for every ratio between its bounds.
 
@@ -37,7 +42,7 @@ A fixed-point iteration is started from two opposite guesses for the conditional
 
 The two sequences meet. This is an observation for one discretized model, and the paper does not prove that the iteration converges. See [Figure 2](paper/lsv-uniqueness-in-law.pdf#page=33).
 
-## Reproducing the results
+## Reproduce the results
 
 From the repository root, use Python 3.12. One value of the correlation takes about one minute. The result is written to `rebuilt-picard_-0.7.json` and can be compared with the file in [data/](data/).
 
@@ -50,7 +55,28 @@ python code/picard.py -0.7 200000
 - [code/](code/) contains the script of the illustration.
 - [data/](data/) contains its results for $\rho=-1$, $-0.7$ and $1$.
 
-## Related LSV papers
+## Related papers
 
 - [Constructive Existence of Calibrated Local-Stochastic Volatility Models](https://github.com/AdrienPortier/constructive-existence-of-calibrated-local-stochastic-volatility-models)
 - [Exact Calibration of Local-Stochastic Volatility Models for Every Correlation](https://github.com/AdrienPortier/exponential-clock-lsv-calibration)
+
+## Use of AI
+
+This paper was written with extensive help from Claude Opus (Anthropic), an AI tool. It assisted with the proofs, the programs and the text. The author directed the work and is responsible for its content. The author has checked and understood some parts of the paper, but not all of them. The paper has not been peer reviewed, and corrections are welcome as issues in this repository.
+
+## Citation
+
+```bibtex
+@misc{portier2027uniqueness,
+  title  = {Uniqueness in Law for Calibrated Local-Stochastic Volatility Models},
+  author = {Portier, Adrien},
+  year   = {2027},
+  note   = {Preprint, Hexagon 2701.00240v1},
+  doi    = {10.5281/zenodo.25858559},
+  url    = {https://hexagonmath.org/2701.00240v1}
+}
+```
+
+## License
+
+The paper is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [Apache License 2.0](LICENSE).
