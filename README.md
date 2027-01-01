@@ -2,7 +2,7 @@
 
 **Adrien Portier** · Master's student in Actuarial Science, UCLouvain, Belgium
 
-[![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/lsv-uniqueness-in-law.pdf) [![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5975--0419-A6CE39.svg)](https://orcid.org/0009-0008-5975-0419)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/lsv-uniqueness-in-law.pdf) [![Zenodo](https://zenodo.org/badge/DOI/10.5281/zenodo.25858448.svg)](https://doi.org/10.5281/zenodo.25858448) [![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5975--0419-A6CE39.svg)](https://orcid.org/0009-0008-5975-0419)
 
 The law of a calibrated local-stochastic volatility model enters its own equation through a conditional expectation. Vanilla prices determine the prices of path-dependent options only if this equation has one solution. The [paper](paper/lsv-uniqueness-in-law.pdf) proves uniqueness in law in two cases, for a volatility that need not be Markovian and for every ratio between its bounds.
 
