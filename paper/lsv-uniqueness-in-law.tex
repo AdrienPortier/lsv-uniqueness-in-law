@@ -52,7 +52,7 @@
 \newcommand{\cH}{\mathcal H}
 \newcommand{\cC}{\mathcal C}
 \newcommand{\cD}{\mathcal D}
-\newcommand{\fint}{\mathop{\,\rlap{\,--}\!\!\int}\nolimits}
+\newcommand{\fint}{\oint}
 \newcommand{\us}{\textbf{\color{oursc}This paper}\xspace}
 \newcommand{\soa}{\textbf{\color{soac}Previous results}\xspace}
 
@@ -74,9 +74,9 @@
 \maketitle
 
 \begin{abstract}
-In a calibrated local-stochastic volatility model, the law of the solution enters its own equation through the conditional expectation of the squared volatility given the price. The market prices of the vanilla options determine the prices of path-dependent options only if this equation has one solution. A companion paper proves that solutions exist and that a version of the particle method used in banks converges to the set of all solutions. This paper proves, in two cases, that there is only one solution. In these cases, the two papers together show that the calibrated model exists, is unique, depends continuously on the market local volatility, and is the limit of the particle method.
+In a calibrated local-stochastic volatility model, the law of the solution enters its own equation through the conditional expectation of the squared volatility given the price. The prices of the vanilla options determine those of path-dependent options only if this equation has one solution. A companion paper proves that solutions exist and that a version of the particle method used in banks converges to the set of all solutions. This paper proves, in two cases, that there is only one solution. In these cases, the calibrated model exists, is unique, depends continuously on the market local volatility, and is the limit of the particle method.
 
-In both papers, the initial price is known, the market local volatility is H\"older continuous, bounded and bounded away from zero, and the stochastic volatility need not be Markovian. Here it lies between two positive bounds with an arbitrary ratio. In the first case, the volatility is updated at fixed dates, as in a simulation, and its correlation $\rho\in[-1,1]$ with the price is arbitrary. For $|\rho|=1$ the volatility at a date has to be predictable with an error that decreases like a power of the remaining time. The second case is continuous time with $|\rho|<1$ and a volatility driven by diffusions, jump processes or fractional kernels of any Hurst exponent in $]0,1[$. Two solutions that agree up to some positive time then agree forever, which was known for one diffusion factor and for Markov chains. Hence the solution is unique if the volatility is deterministic during a first period, which may be arbitrarily short.
+In both papers, the initial price is known, the market local volatility is H\"older continuous, bounded and bounded away from zero, and the stochastic volatility need not be Markovian. Here it lies between two positive bounds with an arbitrary ratio. In the first case, the volatility is updated at fixed dates, and its correlation $\rho\in[-1,1]$ with the price is arbitrary. For $|\rho|=1$ the volatility has to be a function of the price noise and of independent noise, and its value at a date has to be predictable up to a power of the remaining time. The second case is continuous time with $|\rho|<1$ and a volatility driven by diffusions, jump processes or fractional kernels of any Hurst exponent in $]0,1[$. Two solutions that agree up to some positive time then agree forever, which was known for Markov chains and for diffusion factors if the local volatility is smooth. Hence the solution is unique if the volatility is deterministic during an arbitrarily short first period.
 
 At positive times, the conditional law of the volatility given the price is H\"older continuous in every solution. Uniqueness remains open in general for a volatility without bounds and, in continuous time, for $|\rho|=1$ and for a volatility that moves from the initial time on.
 \end{abstract}
@@ -95,7 +95,7 @@ dX_t=\sigma(t,X_t)\sqrt{\frac{A_t}{V(t,X_t)}}\,dW_t-\frac12\,\sigma^2(t,X_t)\,\f
 \end{equation}
 The Brownian motion $W$ has the correlation $\rho$ with the Brownian motion $B$ that drives the volatility. By Gy\"ongy's theorem~\cite{Gyongy1986}, every solution gives the market price to every vanilla option. Banks compute the function $V$ with the particle method of Guyon and Henry-Labord\`ere~\cite{GuyonHL2012} and then price exotic options with the model.
 
-The vanilla prices determine the law of $X_t$ at each date, but not the law of the path. If~\eqref{eq:model} had two solutions, then the same market data and the same volatility process would give two prices to a barrier option, and two correct programs could disagree. The usual theorems on equations whose coefficients depend on the law of the solution do not apply. They need a continuous dependence on the law, and a conditional expectation does not depend continuously on the joint law for the usual distances.
+The vanilla prices determine the law of $X_t$ at each date, but not the law of the path. If~\eqref{eq:model} had two solutions, then the same market data and the same volatility process would give two prices to a barrier option, and two correct programs could disagree. Rubtsov~\cite{Rubtsov2026b} explains the same motivation. The standard theory of McKean--Vlasov equations does not apply. It needs a continuous dependence on the law, and a conditional expectation does not depend continuously on the joint law for the usual distances.
 
 \paragraph{Two companion papers.} The model raises two questions. Does the particle method converge to a solution of~\eqref{eq:model}, and does a solution therefore exist? Is there only one solution? The paper~\cite{PortierParticle} answers the first question, and the present paper answers the second one. The setting is the same: a known initial price, a local volatility $\sigma$ that is H\"older continuous, bounded and bounded away from zero, and a volatility that need not be Markovian and lies between two positive bounds with an arbitrary ratio. If the volatility is updated at fixed dates, the two papers together show that the calibrated model exists, is unique, and is the limit of the particle method, for every $\rho\in[-1,1]$, with an additional condition on the volatility if $|\rho|=1$. Theorem~\ref{thm:synthesis} gives the precise statement, and also covers continuous time for $|\rho|<1$ after a first period in which the volatility is deterministic. Without bounds on the volatility, \cite[Theorem~1.3]{PortierParticle} proves existence and convergence to the set of solutions, and uniqueness is open.
 
@@ -104,9 +104,9 @@ The vanilla prices determine the law of $X_t$ at each date, but not the law of t
 Let $0<\am\le\ap$ and let $r=\ap/\am$ be the ratio between the extreme squared volatilities. We always assume the following, as in the convergence theorem of~\cite{PortierParticle} for a volatility with bounds.
 \begin{enumerate}
 \item[\textup{(H1)}] The initial log price $x_0$ is known. The local volatility $\sigma$ is H\"older continuous on $[0,T]\times\R$, bounded, and bounded away from $0$.
-\item[\textup{(H2)}] The process $A$ is c\`adl\`ag and adapted to the filtration of a volatility scenario, which contains $B$ and possibly other sources of noise, and $\am\le A_t\le\ap$.
+\item[\textup{(H2)}] The process $A$ is c\`adl\`ag with $\am\le A_t\le\ap$. It is adapted to the filtration of the volatility, which contains $B$ and possibly other sources of noise and is independent of the Brownian motion $B^\perp$ in the decomposition $W=\rho B+\sqrt{1-\rho^2}\,B^\perp$.
 \end{enumerate}
-The scenario and the notion of solution are defined in Section~\ref{sec:setting}. A solution is called a \emph{calibrated model}. It is a weak solution of~\eqref{eq:model} in which the price does not anticipate the volatility. The model is \emph{unique in law} if the joint law of the price path and the scenario is the same for all calibrated models.
+If the volatility has several factors, then $B$ is the normalized projection of $W$ on their Brownian motions. In this case $|\rho|<1$ means that $W$ is not a linear combination of these Brownian motions. This is more than the condition that each correlation is smaller than $1$ in absolute value. The \emph{scenario} consists of the noise of the volatility and of $B^\perp$. It is defined with the notion of solution in Section~\ref{sec:setting}. A solution is called a \emph{calibrated model}. It is a weak solution of~\eqref{eq:model} in which the price does not anticipate the volatility. The model is \emph{unique in law} if the joint law of the price path and the scenario is the same for all calibrated models.
 
 In continuous time we need to know how fast $A$ can move.
 \begin{enumerate}
@@ -159,15 +159,15 @@ Assume \textup{(H1)}, \textup{(H2)}, \textup{(H3)} and $|\rho|<1$. Let $t_*\in\o
 \end{theorem}
 \end{mainresult}
 
-Uniqueness can therefore only fail at the initial time. For one diffusion factor or a Markov chain this was proved in~\cite[Theorem~2.4(i)]{Rubtsov2026b}, where it is enough that the price and the factor have the same joint law at one positive time. For these factors, the second claim also follows from part~(ii) of the same theorem, applied from the time $t_1$ on. New here are volatilities that are not Markov processes, several factors, and a local volatility that is only H\"older continuous. The period $[0,t_1]$ may be one day or one minute. In the model~(c), one may for example keep the forward variance curve until $t_1$ and use the kernel with $g(u)=\ind_{\{u\ge t_1\}}$. Without such a period, the value $V(t,x)$ for small $t$ and $x\ne x_0$ depends on rare events, for which we have no estimate (see Section~\ref{sec:open}).
+Uniqueness can therefore only fail at the initial time. This was known for a smooth $\sigma$ and several Markovian volatilities. For one diffusion factor or a Markov chain it is~\cite[Theorem~2.4(i)]{Rubtsov2026b}, where it is enough that the price and the factor have the same joint law at one positive time. For several smooth factors it is stated after~\cite[Theorem~5.1]{Portier2026}. In these cases the second claim was also known. It follows from~\cite[Theorem~2.4(ii)]{Rubtsov2026b}, applied from the time $t_1$ on, and from~\cite[Theorem~5.1(b)]{Portier2026} if $A$ is a smooth function of the time and of the factors. New here are volatilities that are not Markov processes and a local volatility that is only H\"older continuous. The period $[0,t_1]$ may be one day or one minute. In the model~(c), one may for example keep the forward variance curve until $t_1$ and use the kernel with $g(u)=\ind_{\{u\ge t_1\}}$. Without such a period, the value $V(t,x)$ for small $t$ and $x\ne x_0$ depends on rare events, for which we have no estimate (see Section~\ref{sec:open}).
 
 In a simulation, the volatility is updated at the dates of a grid and is constant between them. Then the short first period is present automatically, and all correlations are possible. Let $0=t_0<t_1<\dots<t_n=T$ and
 \begin{equation}\label{eq:dates}
 A_t=A_k\qquad\text{for }t\in\cointerval{t_k}{t_{k+1}},\ k<n,
 \end{equation}
-where $A_0$ is a constant and $A_k$ is known at $t_k$. The dates can be as close as one likes. For $|\rho|=1$ we use the following condition.
+where $A_0$ is a constant, $A_k$ is known at $t_k$, and $A_T=A_{n-1}$. The dates can be as close as one likes. Between the dates the price moves in continuous time, and $V$ remains unknown. This is different from a full discretization of~\eqref{eq:model}, in which $V$ is computed step by step and uniqueness is obvious. For $|\rho|=1$ we use the following condition.
 \begin{enumerate}
-\item[\textup{(R)}] There are $H>0$ and $C$ such that, for $1\le k<n$ and $s\in[t_{k-1},t_k[$, there is a variable $A_k^s\in[\am,\ap]$, known from the scenario up to $s$ and from the sources of noise that are independent of $B$, with $\EE[|A_k-A_k^s|^2\mid\text{scenario up to }s]\le C(t_k-s)^{2H}$.
+\item[\textup{(R)}] The filtration of the volatility is generated by $B$ and by sources of noise that are independent of $B$. Moreover, there are $H>0$ and $C$ such that, for $1\le k<n$ and $s\in[t_{k-1},t_k[$, there is a variable $A_k^s\in[\am,\ap]$, known from the scenario up to $s$ and from these independent sources of noise, with $\EE[|A_k-A_k^s|^2\mid\text{scenario up to }s]\le C(t_k-s)^{2H}$.
 \end{enumerate}
 
 \begin{mainresult}
@@ -176,7 +176,9 @@ Assume \textup{(H1)}, \textup{(H2)} and~\eqref{eq:dates}. If $|\rho|<1$, or if $
 \end{theorem}
 \end{mainresult}
 
-For $|\rho|<1$ nothing is assumed on the variables $A_k$ besides the bounds. In particular, any volatility allowed by (H2) that starts from a known value can be frozen at the dates of a grid. Condition (R) holds for the values at the dates $t_k$ of all the processes of Proposition~\ref{prop:examples}, see Section~\ref{ssec:examples}. It excludes a variable such as $A_k=f(B_{t_k})$ with a discontinuous $f$.
+For $|\rho|<1$ nothing is assumed on the variables $A_k$ besides (H2). In particular, any volatility allowed by (H2) that starts from a known value can be frozen at the dates of a grid. The constants in the proof depend on the grid. Therefore the theorem does not give uniqueness in continuous time in the limit of finer and finer grids.
+
+Condition (R) holds for the values at the dates $t_k$ of the processes (a) to (d) of Proposition~\ref{prop:examples}. It holds for the process~(e) if $b$ and $g$ are Lipschitz continuous, and in particular for the rough Heston model with the capped variance in its coefficients. This is proved in Section~\ref{ssec:examples}. Condition (R) excludes a variable such as $A_k=f(B_{t_k})$ with a discontinuous $f$.
 
 \begin{remark}[Correlations that move]\label{rem:correlation}
 The constant $\rho$ may be replaced by a process $\rho_t$ that is adapted to the filtration of the volatility. Theorem~\ref{thm:regularity} and its proof do not change. Theorems~\ref{thm:continuous} and~\ref{thm:dates} hold if $|\rho_t|\le\bar\rho$ for a constant $\bar\rho<1$, with $1-\rho_t^2\ge1-\bar\rho^2$ in place of $1-\rho^2$ in the proofs. For a correlation that is a function of one diffusion factor, this is the setting of~\cite{Rubtsov2026b}. The existence result quoted below is stated for a constant $\rho$.
@@ -219,26 +221,26 @@ Result & Volatility & Correlation & Initial price\\
 \midrule
 \multicolumn{4}{@{}l}{\soa}\\[2pt]
 Rubtsov~\cite[Thm~2.3]{Rubtsov2026a} & one diffusion factor, $\sqrt r\le\frac{27}4$ & $|\rho|<1$, may depend on the factor & known or sub-Gaussian\\[3pt]
-Rubtsov~\cite[Thm~2.6, Rem.~8.4]{Rubtsov2026a} & Markov chain with two states, or $\sqrt r\le\frac{27}4$, or values that satisfy the condition of~\cite{JourdainZhou2020} & independent & known or sub-Gaussian\\[3pt]
+Rubtsov~\cite[Thm~2.6, Rem.~8.4]{Rubtsov2026a} & Markov chain with two states, or $\sqrt r\le\frac{27}4$, or values that satisfy the condition of~\cite{JourdainZhou2020} & independent & finite fourth moment\\[3pt]
 Rubtsov~\cite[Thm~2.4(i)]{Rubtsov2026b} & one diffusion factor or Markov chain, every $r$ & $|\rho|<1$, may depend on the factor; independent for the chain & known or sub-Gaussian; same law of price and factor at one positive time\\[3pt]
 Rubtsov~\cite[Thm~2.4(ii)]{Rubtsov2026b} & as above, every $r$ & as above & random with a regular law\\[3pt]
-Rubtsov~\cite[Thm~2.5]{Rubtsov2026b} & Markov chain, every $r$, values outside finitely many hypersurfaces & independent & known\\[3pt]
-Portier~\cite[Thm~5.1]{Portier2026} & several smooth factors, every $r$ & $|\rho|<1$ & random and regular, or known with a flat start\\
+Rubtsov~\cite[Thm~2.5]{Rubtsov2026b} & Markov chain, every $r$, with a local condition on the values, which holds outside finitely many hypersurfaces or if the largest value is reached by at most one jump~\cite[Cor.~2.6]{Rubtsov2026b} & independent & known\\[3pt]
+Portier~\cite[Thm~5.1]{Portier2026} & several smooth factors, every $r$ & $|\rho|<1$ & random and regular, or known with a flat start; same law at one positive time\\
 \midrule
 \multicolumn{4}{@{}l}{\us}\\[2pt]
-Theorem~\ref{thm:continuous} & every $r$, dependence on the past, several factors, rough, jumps & $|\rho|<1$, may depend on the scenario & known; same law on a first period, or deterministic volatility there\\[3pt]
-Theorem~\ref{thm:dates} & every $r$, updated at dates & $\rho\in[-1,1]$ & known\\
+Theorem~\ref{thm:continuous} & every $r$, dependence on the past, several factors, rough, jumps, $\sigma$ H\"older & $|\rho|<1$, may depend on the volatility & known; same law on a first period, or deterministic volatility there\\[3pt]
+Theorem~\ref{thm:dates} & every $r$, updated at dates, $\sigma$ H\"older & $\rho\in[-1,1]$, with (R) for $|\rho|=1$ & known\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\paragraph{Existence.} Jourdain and Zhou~\cite{JourdainZhou2020} proved existence for a factor with finitely many values, under an algebraic condition on these values, and Djete~\cite{Djete2026} for a class of equations with little regularity. For a bounded diffusion factor, a strong solution exists for every ratio~\cite[Theorem~2.2]{Rubtsov2026a}, and Friz and Reisinger~\cite{FrizReisinger2026} obtain a solution as a limit of Markov chains. Dufetelle~\cite{Dufetelle2026} and Liu~\cite{Liu2026} treat further classes of factors. For volatilities that are not Markovian, existence is proved in~\cite{Portier2026,Portier2026b,PortierParticle}. Lacker, Shkolnikov and Zhang~\cite{LackerSZ2020} construct stationary solutions of a related equation and prove uniqueness in the stationary class in a special case. Mustapha~\cite{Mustapha2024} proves strong existence and uniqueness for a regularized equation with a volatility that is constant in time.
+\paragraph{Existence.} Abergel and Tachet~\cite{AbergelTachet2010} proved existence for a short time on a bounded domain. Jourdain and Zhou~\cite{JourdainZhou2020} proved existence for a factor with finitely many values, under an algebraic condition on these values, and Djete~\cite{Djete2026} for a class of equations with little regularity. For a bounded diffusion factor, a strong solution exists for every ratio~\cite[Theorem~2.2]{Rubtsov2026a}, and Friz and Reisinger~\cite{FrizReisinger2026} obtain a solution as a limit of Markov chains. Dufetelle~\cite{Dufetelle2026} treats a large class of factors without bounds. For volatilities that are not Markovian, Liu~\cite{Liu2026} proves existence for $|\rho|<1$ in the rough Bergomi model and for a class of Gaussian Volterra kernels, and general volatilities are treated in~\cite{Portier2026,Portier2026b,PortierParticle}. Lacker, Shkolnikov and Zhang~\cite{LackerSZ2020} construct stationary solutions of a related equation. In a special case they also prove that the stationary solution is unique. Mustapha~\cite{Mustapha2024} proves strong existence and uniqueness for a regularized equation with a volatility that is constant in time.
 
-\paragraph{Uniqueness.} Table~\ref{tab:literature} lists the results for the exact equation. They are recent preprints, and we do not use them in our proofs. The two papers of Rubtsov are the closest to ours. The first one contains the energy of the primitives on which all comparisons are based. It also proves uniqueness for every $r$ if one solution satisfies a uniform continuity condition up to the initial time~\cite[Theorem~2.5]{Rubtsov2026a}. The second one proves, for one diffusion factor or a Markov chain and a smooth $\sigma$, that the conditional law is H\"older continuous, and that two solutions can only separate at the initial time. It compares two solutions with an energy that is averaged over a circle in the complex plane, and we use the same circle and the same cancellation in Section~\ref{sec:comparison}.
+\paragraph{Uniqueness.} Table~\ref{tab:literature} lists the results for the exact equation. They are recent preprints, and we do not use them in our proofs. The two papers of Rubtsov are the closest to ours. The first one contains the energy of the primitives on which all comparisons are based. It also proves uniqueness for every $r$ if one solution satisfies a uniform continuity condition up to the initial time~\cite[Theorem~2.5]{Rubtsov2026a}. The second one proves, for one diffusion factor or a Markov chain and a smooth $\sigma$, that the conditional law is H\"older continuous, and that two solutions can only separate at the initial time. It compares two solutions with an energy that is averaged over a circle in the complex plane. The weight of this energy contains the conditional law, which is replaced by its averages on the scale $1/(1+|x|)$. We use the same circle, the same cancellation and averages on the same scale in Section~\ref{sec:comparison}. A theorem of Beiglb\"ock, Hasenbichler, Pammer and Tissot-Daguette~\cite[Theorem~A.1]{BeiglbockHPT2026} implies uniqueness for every $r$ among the solutions with a smooth leverage function, as explained in~\cite[Section~1.4]{Rubtsov2026b}.
 
-Our Sections~\ref{sec:linear} and~\ref{sec:family} follow~\cite[Section~5]{Rubtsov2026b} statement by statement. Lemmas~\ref{lem:L2}, \ref{lem:profile}, \ref{lem:doubling} and~\ref{lem:contraction} correspond to Lemmas~5.3 to~5.6 there, Lemmas~\ref{lem:testing} and~\ref{lem:zerofree} to Lemmas~5.8 and~5.9, and Proposition~\ref{prop:family} to Proposition~5.2. We give complete proofs because the paper is not published. We make three changes. The errors in the equation have to be small only in mean square, the solution may have one jump in time, and the last step uses an analytic logarithm instead of roots of high order.
+Our Sections~\ref{sec:linear} and~\ref{sec:family} follow~\cite[Section~5]{Rubtsov2026b} closely, with the same sequence of statements and the same arguments. Lemmas~\ref{lem:L2}, \ref{lem:profile}, \ref{lem:doubling} and~\ref{lem:contraction} correspond to Lemmas~5.3 to~5.6 there, Lemmas~\ref{lem:testing} and~\ref{lem:zerofree} to Lemmas~5.8 and~5.9, and our Proposition~\ref{prop:family} to Proposition~5.2 of that paper. We give complete proofs because the paper is not published. We make three changes, which are indicated where they occur. The errors in the equation have to be small only in mean square, the solution may have one jump in time, and the last step uses an analytic logarithm instead of roots of high order.
 
-The following points are new, to our knowledge. The volatility need not be a Markov process, and there is no equation for the joint density of the price and a factor. Instead, we freeze $A$ at the beginning of short windows and control its increments under the condition that the price is near a given point (Section~\ref{sec:increments}). This is delicate for a rough volatility, because its next increment is partly known from the past and is therefore correlated with the position of the price. The comparison uses the density of the price given the volatility scenario, for which we prove a bound that does not depend on the scenario (Section~\ref{sec:density}), and a second energy for the difference of these densities. The local volatility is only H\"older continuous, which requires a new bound on the market density at large prices (Lemma~\ref{lem:speed}). Finally, the uniqueness for $\rho=\pm1$ and the regularity of $V$ at the dates at which the volatility is updated have no counterpart in the earlier papers.
+The following points are new, to our knowledge. The volatility need not be a Markov process, and there is no equation for the joint density of the price and a factor. Instead, we freeze $A$ at the beginning of short windows and control its increments under the condition that the price is near a given point (Section~\ref{sec:increments}). This is delicate for a rough volatility, because its next increment is partly known from the past and is therefore correlated with the position of the price. The comparison uses the density of the price given the volatility scenario, for which we prove a bound that does not depend on the scenario (Section~\ref{sec:density}), and a second energy for the difference of these densities. The local volatility is only H\"older continuous, which requires a new proof of the bounds on the market density at large prices (Lemma~\ref{lem:speed}). For a smooth $\sigma$ these bounds are~\cite[Proposition~4.3]{Rubtsov2026b}. Finally, the uniqueness for $\rho=\pm1$ and the regularity of $V$ at the dates at which the volatility is updated have no counterpart in the earlier papers.
 
 \subsection{Idea of the proof}\label{ssec:idea}
 
@@ -252,7 +254,7 @@ This is a linear equation, in which the unknown function $L$ is bounded above an
 \end{equation}
 where the functions $M_1$ and $M_2$ are determined by $L$ and by the two cylinders, and not by the solution. The left side is analytic without zeros outside $[\am,\ap]$. The right side extends to an analytic function without zeros in a neighborhood of $[\am,\ap]$. If the two sides were equal, they would form one analytic function without zeros on the whole Riemann sphere. It would be constant, and equal to $1$ because $G_0=1$. The main point is thus to pass from~\eqref{eq:ideaM}, which is known for real $z$ only, to complex $z$. This argument is due to Rubtsov~\cite{Rubtsov2026b}. It shows that $G_z$ is H\"older continuous.
 
-\paragraph{Comparison of two models.} Let $F$ be the primitive in $x$ of the difference of the two densities of $(X_t,A)$. The transforms $\Phi_z=\int\frac{F(t,x,da)}{a-z}$ satisfy linear equations that are coupled by the difference of the two functions $V$. In the energy $\oint\int p\,|\Phi_z|^2/|m_z|^2\,dx\,|dz|$ over a circle around $[\am,\ap]$, the contribution of the coupling is the mean over the circle of a function that is analytic outside it and vanishes at infinity. This mean is zero. Since $m_z$ is not differentiable, it has to be replaced by an average, and the error is small by the regularity theorem.
+\paragraph{Comparison of two models.} We subtract the densities of $(X_t,A)$ in the two models and integrate in $x$. This gives a function $F$ with transforms $\Phi_z=\int\frac{F(t,x,da)}{a-z}$. They satisfy one linear equation for each $z$, and the equations are coupled by $V_1-V_2$. In the energy $\oint\int p\,|\Phi_z|^2/|m_z|^2\,dx\,|dz|$ over a circle around $[\am,\ap]$, the coupling contributes the integral over the circle of an analytic function of $z\notin[\am,\ap]$ with the value zero at infinity, and this integral is zero. Since $m_z$ is not differentiable, we replace it by an average, and the error is small by the regularity theorem. These two steps are also due to Rubtsov~\cite{Rubtsov2026b}.
 
 \paragraph{A volatility that moves.} If $A$ moves, we use the value at the beginning of a window of length $h$. In the energy for the region $|x|\le R$, the window has to be shorter than $R^{-2}$. The movement of $A$ during the window is an error, which involves the difference of the densities $q_1,q_2$ of $X_t$ given the whole scenario. It is controlled by the dissipation of the second energy $\EE[\int F^2/N\,dx]$, where $F$ is now the primitive of $q_1-q_2$ and $N$ is an average of $q_2$ and $p$. This dissipation is proportional to $1-\rho^2$, which explains the assumption $|\rho|<1$ in continuous time. Figure~\ref{fig:map} shows how the statements depend on each other.
 
@@ -287,7 +289,7 @@ where the functions $M_1$ and $M_2$ are determined by $L$ and by the two cylinde
 \draw[ar] (reg.west) to[out=-140,in=130,looseness=0.95] (cont.north west);
 \draw[ar] (cont)--(syn); \draw[ar] (dat)--(syn); \draw[ar] (comp)--(syn);
 \end{tikzpicture}
-\caption{Structure of the proofs. Each arrow points from a statement to a step or a result whose proof uses it. Lemma~\ref{lem:market} is used in all sections from Section~\ref{sec:increments} on, except for Sections~\ref{sec:linear} and~\ref{sec:family}.}
+\caption{Structure of the proofs. Each arrow points from a statement to a step or a result whose proof uses it. Lemma~\ref{lem:market} is used in all sections from Section~\ref{sec:increments} on, except for Sections~\ref{sec:linear} and~\ref{sec:family}. Lemma~\ref{lem:BM} is used in Sections~\ref{sec:regularity}, \ref{sec:density} and~\ref{sec:proofs}, and Lemma~\ref{lem:step} in the proof of Proposition~\ref{prop:date}. The stability in Theorem~\ref{thm:synthesis}(ii) also uses Theorem~\ref{thm:regularity} and Proposition~\ref{prop:period} directly.}
 \label{fig:map}
 \end{figure}
 
@@ -301,9 +303,9 @@ Let $(\cG'_t)_{0\le t\le T}$ be a complete and right-continuous filtration, let 
 \[
 W_t\defeq\rho B_t+\sqrt{1-\rho^2}\,B_t^\perp .
 \]
-We take the random elements in Polish spaces, so that regular conditional laws exist. For $|\rho|=1$ we also assume that $(\cG'_t)$ is generated by $B$ and by a filtration $(\cH_t)$ that is independent of $B$. The $\sigma$-algebra $\cH_T$ describes the sources of noise of the volatility that are independent of $B$, and we write $\widehat\cH=\cH_T\vee\sigma(B^\perp)$. In~(R), the variable $A_k^s$ is measurable with respect to $\cG_s\vee\widehat\cH$.
+We take the random elements in Polish spaces, so that regular conditional laws exist. If $|\rho|=1$ and (R) holds, then $(\cG'_t)$ is generated by $B$ and by a filtration $(\cH_t)$ that is independent of $B$. The $\sigma$-algebra $\cH_T$ describes the sources of noise of the volatility that are independent of $B$, and we write $\widehat\cH=\cH_T\vee\sigma(B^\perp)$. In~(R), the variable $A_k^s$ is measurable with respect to $\cG_s\vee\widehat\cH$.
 
-This is the setting of~\cite{PortierParticle}, except that $A$ may also depend on $B^\perp$ there. If $A$ depends on $B$, on $B^\perp$ and on independent sources of noise, one may take $W$ in place of $B$, and the case $|\rho|=1$ applies. If the volatility is driven by several Brownian motions that have constant correlations with $W$, then $B$ is the normalized projection of $W$ on these Brownian motions.
+This is the setting of~\cite{PortierParticle}, except that $A$ may also depend on $B^\perp$ there. If $A$ depends on $B$, on $B^\perp$ and on independent sources of noise, one may take $W$ in place of $B$, and the case $|\rho|=1$ applies. In this case the filtration is generated by $W$ and by noise that is independent of $W$. If the volatility is driven by several Brownian motions that have constant correlations with $W$, then $B$ is the normalized projection of $W$ on these Brownian motions.
 
 \begin{definition}\label{def:calibrated}
 A \emph{calibrated model} is a filtered probability space with a complete and right-continuous filtration $(\cF_t)$, a random element $\omega$ with the law of the scenario and $\cG_t\subset\cF_t$, and a continuous adapted process $X$ with $X_0=x_0$, such that
@@ -316,7 +318,7 @@ A \emph{calibrated model} is a filtered probability space with a complete and ri
 We write $L=\sigma^2/V$ for the square of the leverage function and $c_t=A_tL(t,X_t)$, so that $dX_t=\sqrt{c_t}\,dW_t-\frac12c_t\,dt$. Since $\am\le V\le\ap$, the process $c$ and the function $L$ lie between two positive constants. By (a), a martingale for the filtration $(\cG_t)$ is a martingale for $(\cF_t)$. In particular, the Brownian motions of the scenario are Brownian motions for $(\cF_t)$, and the conditional expectations given the ``scenario up to $s$'' in (H3) and (R) are also conditional expectations given $\cF_s$. We use two other consequences of (a).
 
 \begin{lemma}[Brownian motions]\label{lem:BM}
-In a calibrated model, $B^\perp$ is a Brownian motion for the filtration $\cF_t\vee\cG'_T$, and for $|\rho|=1$, $B$ is a Brownian motion for the filtration $\cF_t\vee\widehat\cH$. For $t\le T$ and a bounded $\cF_t$-measurable variable $\Upsilon$, $\EE[\Upsilon\mid\cG'_T]=\EE[\Upsilon\mid\cG'_t]$.
+In a calibrated model, $B^\perp$ is a Brownian motion for the filtration $\cF_t\vee\cG'_T$, and if $|\rho|=1$ and \textup{(R)} holds, $B$ is a Brownian motion for the filtration $\cF_t\vee\widehat\cH$. For $t\le T$ and a bounded $\cF_t$-measurable variable $\Upsilon$, $\EE[\Upsilon\mid\cG'_T]=\EE[\Upsilon\mid\cG'_t]$.
 \end{lemma}
 \begin{proof}
 Let $s<t$, let $\theta$ be a bounded function of $(B^\perp_u-B^\perp_s)_{s\le u\le t}$, let $\Psi$ be bounded and $\cG'_T$-measurable, and let $\Upsilon$ be bounded and $\cF_s$-measurable. By (a) and by the independence of $B^\perp$ and $\cG'_T$, $\EE[\Upsilon\theta\Psi]=\EE[\Upsilon\,\EE[\theta\Psi\mid\cG_s]]=\EE[\theta]\,\EE[\Upsilon\,\EE[\Psi\mid\cG_s]]=\EE[\theta]\,\EE[\Upsilon\Psi]$. This is the first claim. The proof of the second one is the same with $B$ and $\widehat\cH$ in place of $B^\perp$ and $\cG'_T$, because the increments of $B$ after $s$ are independent of $\cG_s\vee\widehat\cH$. For the last claim, let $\Psi$ be bounded and $\cG_T'$-measurable. Since $\EE[\Psi\mid\cF_t]=\EE[\Psi\mid\cG_t]=\EE[\Psi\mid\cG'_t]$, we have $\EE[\Upsilon\Psi]=\EE[\Upsilon\,\EE[\Psi\mid\cG'_t]]=\EE[\EE[\Upsilon\mid\cG'_t]\Psi]$.
@@ -364,6 +366,9 @@ $\varphi_z(a)$, $G_z$, $m_z$ & $\frac a{a-z}$, its conditional mean given $X_t$,
 $q(t,x)$ & density of $X_t$ given the volatility & Lemma~\ref{lem:SPDE}\\
 $\Phi_z$, $F$ & primitives of the difference of two models & Section~\ref{sec:comparison}\\
 $E,\cD$ and $e,D$ & energies on the circle and given the scenario, with their dissipations & Section~\ref{sec:comparison}\\
+$\mathfrak d$, $\eta$ & effect of the movement of $A$ in a window, and a bound for it & Section~\ref{sec:comparison}\\
+$\fint\,\cdot\,|dz|$ & mean over the circle $\cC$ around $[\am,\ap]$ & Section~\ref{ssec:circle}\\
+$\eps$, $\epsilon$ & small parameter (spacing of a grid, width of a kernel), and error of a normalized family & \\
 $R$, $\nu$, $h$ & region $|x|\le R$, size of the averages relative to $\ell$, length of a window & Section~\ref{sec:comparison}\\
 \bottomrule
 \end{tabularx}
@@ -408,13 +413,13 @@ For the lower bound, let $v=-\phi(z)/(\vartheta-\theta)$ and let $\mathrm Q$ be 
 \end{gather*}
 The second term of the first line has a quadratic variation of at most $C\eps^2n$. Its absolute value is at most $C(\eps n+\log(2+n))$, except for an event whose probability is smaller than half of the previous lower bound. Finally, $\int\mathsf g^2\,ds\le(1+C\eps)\frac{\phi(z)^2}{\vartheta-\theta}\le n+C(\eps n+1)$. Since $d\PP/d\mathrm Q=\exp(-\int\mathsf g\,dW^{\mathrm Q}-\frac12\int\mathsf g^2ds)$, \eqref{eq:sharp} follows.
 
-\textit{Step 3: one dyadic step.} Let $X_{t-\tau}=y$ and, without loss of generality, $\phi(y)=-L$ with $L\ge0$. Let $N=L^2/\tau$ and $t'=t-\frac\tau2$. We divide the line into intervals of length $\sqrt{\tau/(2+N)}$. For an interval $I$ with the center $-g$,
+\textit{Step 3: one dyadic step.} Let $X_{t-\tau}=y$ and, without loss of generality, $\phi(y)=-\mathsf r$ with $\mathsf r\ge0$. Let $\mathsf n=\mathsf r^2/\tau$ and $t'=t-\frac\tau2$. We divide the line into intervals of length $\sqrt{\tau/(2+\mathsf n)}$. For an interval $I$ with the center $-g$,
 \[
 \mathrm P^x(Y_{t'}\in I\mid X_{t-\tau}=y)=\frac{\EE_{t-\tau,y}\bigl[\ind_{\{Y_{t'}\in I\}}\,\Gamma(t',X_{t'};t,x)\bigr]}{\Gamma(t-\tau,y;t,x)} .
 \]
-By~\eqref{eq:Ytail} and~\eqref{eq:sharp}, the exponent of the numerator is $-\frac{(L-g)^2+g^2}\tau=-\frac{L^2}{2\tau}-\frac{2(g-L/2)^2}\tau$ up to errors, and that of the denominator is $-\frac{L^2}{2\tau}$. We use one half of the square $\frac{2(g-L/2)^2}\tau$ to absorb the errors that depend on $g$ and obtain the bound $\exp\bigl(-\frac{(g-L/2)^2}\tau+C(\eps N+\log(2+N))\bigr)$. Therefore, for every $\eta\in\oointerval01$,
+By~\eqref{eq:Ytail} and~\eqref{eq:sharp}, the exponent of the numerator is $-\frac{(\mathsf r-g)^2+g^2}\tau=-\frac{\mathsf r^2}{2\tau}-\frac{2(g-\mathsf r/2)^2}\tau$ up to errors, and that of the denominator is $-\frac{\mathsf r^2}{2\tau}$. We use one half of the square $\frac{2(g-\mathsf r/2)^2}\tau$ to absorb the errors that depend on $g$ and obtain the bound $\exp\bigl(-\frac{(g-\mathsf r/2)^2}\tau+C(\eps\mathsf n+\log(2+\mathsf n))\bigr)$. Therefore, for every $\eta\in\oointerval01$,
 \[
-\mathrm E^x\bigl[(Y_{t'}+\tfrac L2)^2\mid X_{t-\tau}=y\bigr]\le C\tau\bigl(1+\eps N+\log(2+N)\bigr)\le C(\eps+\eta)L^2+C\tau\log\frac e\eta .
+\mathrm E^x\bigl[(Y_{t'}+\tfrac{\mathsf r}2)^2\mid X_{t-\tau}=y\bigr]\le C\tau\bigl(1+\eps\mathsf n+\log(2+\mathsf n)\bigr)\le C(\eps+\eta)\mathsf r^2+C\tau\log\frac e\eta .
 \]
 With $(a+b)^2\le(1+\lambda)a^2+(1+\lambda^{-1})b^2$ and $\lambda=(\eps+\eta)^{1/2}$ we conclude that
 \begin{equation}\label{eq:speedstep}
@@ -487,7 +492,9 @@ With $\delta=c\,(\ell(x)|t-s|^{1/2})^{1/2}$ this is at most $C(|t-s|^{1/2}/\ell(
 (e) Let $K(u)=u^{H_0-1/2}$ and let $H$ be the minimum of $\frac12$, $H_0$ and the H\"older exponent of $\xi$. Since $b$ is bounded, the integral with $du$ changes between $s$ and $t$ by at most $C\int_0^{t-s}|K|\,du+C\int_0^s|K(t-u)-K(s-u)|\,du\le C(t-s)^{H}$. This term and $\xi$ are parts of $\Delta_{s,t}$, and the integral with $dB_u$ is a process $Y^j$ with the integrand $g(\mathsf A_u)$.
 \end{proof}
 
-Let us check (R) for the values $A_k=A_{t_k}$ of these processes. In the cases (a) and (d) we take $A_k^s=A_s$. In the cases (b), (c) and (e), $A_{t_k}=\mathsf c(f(Y_{t_k}))$ with a Lipschitz continuous function $\mathsf c\circ f$, and we replace $Y^j_{t_k}$ by $\int_0^sK_j(t_k-u)g_j(u)\,dB^j_u$, and in (e) also the integral with $du$ by its part on $[0,s]$. The difference has a conditional second moment of at most $C(t_k-s)^{2H}$ given $\cG_s$.
+Let us check (R) for the values $A_k=A_{t_k}$ of these processes. In the cases (a) to~(d), the process $\mathsf A$ is a function of Brownian motions with constant correlations and of a Markov chain, and we take the filtration that they generate. This is clear for the explicit formulas of the SABR and Bergomi models, and it is the theorem of Yamada and Watanabe for the Heston model. The part of the Brownian motions that is orthogonal to $B$ is independent of $B$. A Markov chain and a Brownian motion for the same filtration are independent. In the case~(e) with Lipschitz continuous $b$ and $g$, the Volterra equation has a unique solution by Picard's iteration, because its kernel is square integrable. This solution is a function of $B$, and the first part of (R) holds. For a discontinuous $g$ it can fail. An example is Tanaka's equation $d\mathsf A=\zeta\operatorname{sign}(\mathsf A-\xi_0)\,dB$ with $\mathsf A_0=\xi_0$, whose solutions are not functions of $B$ and of independent noise.
+
+For the second part of (R), in the cases (a) and (d) we take $A_k^s=A_s$. In the cases (b), (c) and (e), $A_{t_k}=\mathsf c(f(Y_{t_k}))$ with a Lipschitz continuous function $\mathsf c\circ f$, and we replace $Y^j_{t_k}$ by $\int_0^sK_j(t_k-u)g_j(u)\,dB^j_u$, and in (e) also the integral with $du$ by its part on $[0,s]$. The difference has a conditional second moment of at most $C(t_k-s)^{2H}$ given $\cG_s$.
 
 \begin{remark}[Deterministic factors]
 If $A_t=\eta(t)A_k$ on $[t_k,t_{k+1}[$ with a deterministic function $\eta$ between two positive constants, then $\eta$ cancels in $A_t/V(t,X_t)$, and Theorem~\ref{thm:dates} applies. In particular, the volatility may follow the forward variance curve between the dates.
@@ -558,10 +565,10 @@ Sections~\ref{sec:linear} and~\ref{sec:family} follow~\cite[Section~5]{Rubtsov20
 \subsection{Mean square estimates}
 
 \begin{lemma}\label{lem:L2}
-Let $\operatorname{Re}\zeta\ge q_0>0$ and $|\zeta|\le q_1$, and let $v_0\in H^1(\R)$ and $\psi\in L^2$ be complex valued.
+Let $\operatorname{Re}\zeta\ge\zeta_0>0$ and $|\zeta|\le\zeta_1$, and let $v_0\in H^1(\R)$ and $\psi\in L^2$ be complex valued.
 \begin{enumerate}
 \item[\textup{(a)}] Equation~\eqref{eq:back} has a unique solution $v\in C([\underline s,0];H^1)$ with $\partial_sv,\partial_{yy}v\in L^2$.
-\item[\textup{(b)}] Let $\phi>0$ be a function with $|\phi'|\le k\,\phi$. With a constant that depends on $q_0,q_1,k$ and $\underline s$, and that does not depend on $\underline s$ if $\phi=1$,
+\item[\textup{(b)}] Let $\phi>0$ be a function with $|\phi'|\le k\,\phi$. With a constant that depends on $\zeta_0,\zeta_1,k$ and $\underline s$, and that does not depend on $\underline s$ if $\phi=1$,
 \begin{equation}\label{eq:L2}
 \sup_s\int\phi\,|\partial_yv(s)|^2dy+\iint\phi\,\bigl(|\partial_{yy}v|^2+|\partial_sv|^2\bigr)\le C\Bigl(\int\phi\,|v_0'|^2+\iint\phi\,|\psi|^2\Bigr).
 \end{equation}
@@ -577,9 +584,9 @@ We multiply~\eqref{eq:back} by $\phi\,\partial_{yy}\bar v$ and take the real par
 \begin{equation}\label{eq:L2id}
 \frac12\frac d{ds}\int\phi|\partial_yv|^2=\frac{\operatorname{Re}\zeta}2\int\phi\beta|\partial_{yy}v|^2+\operatorname{Re}\int\phi\,\psi\,\partial_{yy}\bar v-\operatorname{Re}\int\phi'\,\partial_sv\,\partial_y\bar v .
 \end{equation}
-Since $|\partial_sv|\le C(|\partial_{yy}v|+|\psi|)$, Young's inequality and Gronwall's lemma give~\eqref{eq:L2}. One first replaces $\phi$ by $\phi/(1+\phi/n)$, so that all integrals are finite. For smooth $\beta$, existence is classical. For measurable $\beta$ we take smooth $\beta_n\to\beta$. The difference $v_n-v_{n'}$ has the source $\frac12\zeta(\beta_n-\beta_{n'})\partial_{yy}v_{n'}$, and weak limits of the $v_n$ solve~\eqref{eq:back}. For such a limit $v$, the source $\frac12\zeta(\beta_n-\beta)\partial_{yy}v$ of $v_n-v$ tends to $0$ by dominated convergence, which also proves (d) for sequences. For the analyticity, let $\mathcal R w$ be the solution with $v_0=0$ and the source $\frac12\beta\,\partial_{yy}w$. Then $v^{\zeta+\epsilon}=\sum_{j\ge0}\epsilon^j\mathcal R^jv^\zeta$ for small $|\epsilon|$.
+Since $|\partial_sv|\le C(|\partial_{yy}v|+|\psi|)$, Young's inequality and Gronwall's lemma give~\eqref{eq:L2}. One first replaces $\phi$ by $\phi/(1+\phi/n)$, so that all integrals are finite. For smooth $\beta$, existence is classical. For measurable $\beta$ we take smooth $\beta_n\to\beta$. The difference $v_n-v_{n'}$ has the source $\frac12\zeta(\beta_n-\beta_{n'})\partial_{yy}v_{n'}$, and weak limits of the $v_n$ solve~\eqref{eq:back}. For such a limit $v$, the source $\frac12\zeta(\beta_n-\beta)\partial_{yy}v$ of $v_n-v$ tends to $0$ by dominated convergence, which also proves (d) for sequences. For the analyticity, let $\mathcal R w$ solve~\eqref{eq:back} for zero terminal values and the source $\frac12\beta\,\partial_{yy}w$. Then $v^{\zeta+\epsilon}=\sum_{j\ge0}\epsilon^j\mathcal R^jv^\zeta$ for small $|\epsilon|$.
 
-For (c), let $\eta(\tau)=1-(\tau-s)/\varrho^2$. We multiply~\eqref{eq:L2id} by $\eta^2$ and integrate. With $c>0$ depending on $q_0$ and $\underline\beta$,
+For (c), let $\eta(\tau)=1-(\tau-s)/\varrho^2$. We multiply~\eqref{eq:L2id} by $\eta^2$ and integrate. With $c>0$ depending on $\zeta_0$ and $\underline\beta$,
 \[
 \int\phi|\partial_yv(s)|^2+c\iint\eta^2\phi|\partial_{yy}v|^2\le C\varrho^{-2}\iint\eta\,\phi|\partial_yv|^2+C\varrho^{-1}\iint\eta^2\phi|\partial_{yy}v||\partial_yv| .
 \]
@@ -588,7 +595,7 @@ Moreover $\int\phi|\partial_yv|^2\le2\int\phi|v||\partial_{yy}v|+C\varrho^{-2}\i
 
 \subsection{Positive solutions}
 
-Let now $\zeta=b>0$ be real, and let $b\beta$ be smooth with values in $[\underline\beta,\underline\beta^{-1}]$. By Lemma~\ref{lem:L2}(d) the final estimates hold for measurable coefficients. Let $\PP_{s,y}$ be the law of the solution of $dZ=\sqrt{b\beta(\tau,Z)}\,dw$ with $Z_s=y$, and let $\Gamma(s,y;\tau,x)$ be its transition density. The solution of~\eqref{eq:back} is
+Let now $\zeta=b>0$ be real, and let $b\beta$ be smooth with values in $[\underline\beta,\underline\beta^{-1}]$. The objects of this subsection are defined for smooth coefficients, and the constants in the estimates depend only on the bounds of the coefficients. Where we use the estimates for a measurable $\beta$, we apply them to smooth $\beta_n\to\beta$ and pass to the limit with Lemma~\ref{lem:L2}(d). Let $\PP_{s,y}$ be the law of the solution of $dZ=\sqrt{b\beta(\tau,Z)}\,dw$ with $Z_s=y$, and let $\Gamma(s,y;\tau,x)$ be its transition density. The solution of~\eqref{eq:back} is
 \[
 v(s,y)=\EE_{s,y}\Bigl[v_0(Z_0)+\int_s^0\psi(\tau,Z_\tau)\,d\tau\Bigr].
 \]
@@ -660,7 +667,7 @@ Thus $\mathsf W_j$ is the evolution of a signed measure with total mass zero und
 \int U_{j+1}(y)\,\mathsf K_j(x,y)\,dy\le e^{3|x|/(8\varrho_j)}\sum_{n\ge0}C\,e^{n+1-cn^2}(n+2)^q\le C\,U_j(x)^{1/2}\le\tfrac14U_j(x)+C_1 .
 \]
 
-\textit{Contraction.} This is the argument of Hairer and Mattingly~\cite{HairerMattingly2011}. For $b_0>0$ let $\|\mathsf W\|_j=\int(1+b_0U_j)\,d|\mathsf W|$. A measure with mass zero is a positive mixture of differences $\delta_x-\delta_{x'}$, for which $\|\delta_x-\delta_{x'}\|_j=2+b_0\Sigma$ with $\Sigma=U_j(x)+U_j(x')$. Let $n=\|\mathsf K_j(x,\cdot)-\mathsf K_j(x',\cdot)\|_{j+1}$. If $\Sigma\ge8C_1$, the drift bound gives $n\le2+\frac{b_0}4\Sigma+2b_0C_1\le2+\frac{b_0}2\Sigma\le\frac{2+4b_0C_1}{2+8b_0C_1}(2+b_0\Sigma)$. If $\Sigma\le8C_1$, then $|x|,|x'|\le K\varrho_j$ for a constant $K$, and the two kernels have the common part $c_K\mathsf p_{j+1}$. With $b_0=c_K/(2C_1)$, $n\le2(1-c_K)+\frac{b_0}4\Sigma+2b_0C_1\le\max(1-\frac{c_K}2,\frac14)(2+b_0\Sigma)$. Hence there is $\theta<1$ with $\|\mathsf W_{j+1}\|_{j+1}\le\theta\|\mathsf W_j\|_j$.
+\textit{Contraction.} This is the argument of Hairer and Mattingly~\cite{HairerMattingly2011}. For $b_0>0$ let $\|\mathsf W\|_j=\int(1+b_0U_j)\,d|\mathsf W|$. Every measure with mass zero can be written as an integral of differences $\delta_x-\delta_{x'}$ with respect to a positive measure, without cancellation, and $\|\delta_x-\delta_{x'}\|_j=2+b_0\Sigma$ with $\Sigma=U_j(x)+U_j(x')$. Let $n=\|\mathsf K_j(x,\cdot)-\mathsf K_j(x',\cdot)\|_{j+1}$. If $\Sigma\ge8C_1$, the drift bound gives $n\le2+\frac{b_0}4\Sigma+2b_0C_1\le2+\frac{b_0}2\Sigma\le\frac{2+4b_0C_1}{2+8b_0C_1}(2+b_0\Sigma)$. If $\Sigma\le8C_1$, then $|x|,|x'|\le K\varrho_j$ for a constant $K$, and the two kernels have the common part $c_K\mathsf p_{j+1}$. With $b_0=c_K/(2C_1)$, $n\le2(1-c_K)+\frac{b_0}4\Sigma+2b_0C_1\le\max(1-\frac{c_K}2,\frac14)(2+b_0\Sigma)$. Hence there is $\theta<1$ with $\|\mathsf W_{j+1}\|_{j+1}\le\theta\|\mathsf W_j\|_j$.
 
 \textit{Conclusion.} By doubling, $\|\mathsf W_k\|_k\le C\,\pi(s_k,B_{\varrho_k})$, so that $\|\mathsf W_{l-1}\|_{l-1}\le C\theta^{l-k}\pi(s_k,B_{\varrho_k})$. By~\eqref{eq:Kup},
 \[
@@ -683,7 +690,7 @@ A \emph{normalized family} on $Q_S$ with the error $\epsilon\in\oointerval01$ is
 in the sense of distributions in $Q_S$. Here $\beta$ is measurable, lies between two positive constants and does not depend on $b$, $s_*\in[-2S,0[$, and $\|\mathsf e_b\|_{L^2(Q_S)}$, $\|\mathsf e_b'\|_{L^2(Q_S)}$ and $\|j_b\|_{L^2}$ are at most $\epsilon$.
 \end{definition}
 
-Thus the errors have to be small only in mean square, and the family may have one small jump in time. Fix a smooth function $\psi_*\ge0$ with integral $1$ and support in $]-1,0[\,\times\,]-1,1[$, which is bounded below by a positive constant on $]-\frac34,-\frac14[\,\times\,]-\frac12,\frac12[$. Let $\mathfrak B$ be the set of the functions $k^{-3}\psi_*(k^{-2}(s-s'),k^{-1}(\xi-\xi'))$ with $\frac14\le k\le1$ whose support is in $]-1,0[\,\times\,]-1,1[$.
+Here are the first two changes with respect to~\cite{Rubtsov2026b}. The errors have to be small only in mean square, and the family may have one small jump in time. Fix a smooth function $\psi_*\ge0$ with integral $1$ and support in $]-1,0[\,\times\,]-1,1[$, which is bounded below by a positive constant on $]-\frac34,-\frac14[\,\times\,]-\frac12,\frac12[$. Let $\mathfrak B$ be the set of the functions $k^{-3}\psi_*(k^{-2}(s-s'),k^{-1}(\xi-\xi'))$ with $\frac14\le k\le1$ whose support is in $]-1,0[\,\times\,]-1,1[$.
 
 \begin{proposition}[Families]\label{prop:family}
 There are $C$, $q$, $\gamma>0$ and $S_0$, which depend only on $\am$, $\ap$ and the bounds of $\beta$, such that for every normalized family on $Q_S$ with $S\ge S_0$ and $S^{q+1}\epsilon\le1$,
@@ -725,9 +732,11 @@ There is $\delta_0>0$ such that, for $S\ge S_0$, $\psi\in\mathfrak B$ and
 $M_\psi(\zeta)\ne0$, and $M_\psi$ has an analytic logarithm in $\mathcal O$ that is real for real $\zeta$ and bounded by $C\log S$.
 \end{lemma}
 \begin{proof}
-For real $\zeta=b$, $v^b_\psi>0$ and $M_\psi(b)>0$. For complex $\zeta$ near $b$, the solution $v^\zeta_\psi$ need not be close to $v^b_\psi$ after a long time, but it is close to a complex multiple of it. We divide the time interval into blocks with a fixed number of scales. In each block, the component of the perturbation along $v_\psi^b$ changes the multiple, and the rest is contracted by Lemma~\ref{lem:contraction}.
+For real $\zeta=b$, $v^b_\psi>0$ and $M_\psi(b)>0$. For complex $\zeta$ near $b$, the solution $v^\zeta_\psi$ need not be close to $v^b_\psi$ after a long time. It stays close to the product of $v^b_\psi$ and a complex number that depends on the time. We follow this number over groups of consecutive scales. In each group, the part of the perturbation that is parallel to $v_\psi^b$ changes the number, and Lemma~\ref{lem:contraction} contracts the rest.
 
-We may assume that $\beta$ is smooth. Let $\zeta\in\mathcal O$ and $b=\operatorname{Re}\zeta\in[\frac18\am,4\ap]$. Write $2S=4^{\mathsf N}\varrho_0^2$ with an integer $\mathsf N$ and $2\le\varrho_0<4$. Let $\varrho_k=2^k\varrho_0$ and $s_k=-\varrho_k^2$ for $0\le k\le\mathsf N$, so that $s_{\mathsf N}=-2S$. Let $\mathsf T_{l,k}$ and $\pi$ be the objects of Section~\ref{sec:linear} for the coefficient $b\beta$, $v^b=v^b_\psi$, $v^\zeta=v_\psi^\zeta$,
+It is enough to prove the lemma for smooth $\beta$ with constants that depend only on the bounds of $\beta$. Indeed, let smooth $\beta_n$ tend to $\beta$ almost everywhere with the same bounds. By Lemma~\ref{lem:L2}(d) with the weight $e^{\sqrt{1+y^2}}$, the functions $M_\psi$ for $\beta_n$ converge at every point of $\mathcal O$ to $M_\psi$ for $\beta$. Their logarithms are analytic and bounded by $C\log S$, uniformly in $n$. Hence $|M_\psi|\ge S^{-C}$ in the limit. By Montel's theorem, a subsequence of the logarithms converges locally uniformly, and its limit is an analytic logarithm of $M_\psi$ with the same bound that is real for real $\zeta$.
+
+Let $\beta$ be smooth, and let $\zeta\in\mathcal O$ and $b=\operatorname{Re}\zeta\in[\frac18\am,4\ap]$. Write $2S=4^{\mathsf N}\varrho_0^2$ with an integer $\mathsf N$ and $2\le\varrho_0<4$. Let $\varrho_k=2^k\varrho_0$ and $s_k=-\varrho_k^2$ for $0\le k\le\mathsf N$, so that $s_{\mathsf N}=-2S$. Let $\mathsf T_{l,k}$ and $\pi$ be the objects of Section~\ref{sec:linear} for the coefficient $b\beta$, $v^b=v^b_\psi$, $v^\zeta=v_\psi^\zeta$,
 \begin{gather*}
 \mathsf i_k=\inf_{|x|\le\varrho_k}v^b(s_k,x),\qquad\hat v_k=\frac{v^b(s_k)}{\mathsf i_k},\qquad\mathsf t_{kl}=\frac{\mathsf i_l}{\mathsf i_k}\quad(k<l),\\
 N_k(w)^2=\varrho_k\int e^{3|y|/\varrho_k}|w'(y)|^2dy .
@@ -736,7 +745,7 @@ By the Cauchy--Schwarz inequality, $|w(y)|\le N_k(w)\,e^{-|y|/\varrho_k}$.
 
 \textit{(i) The reference function.} By Lemma~\ref{lem:profile}, $\hat v_k\ge1$ on $B_{\varrho_k}$ and $\hat v_k\le Ce^{-cy^2/\varrho_k^2}$. The identity $\mathsf T_{l,k}\hat v_k=\mathsf t_{kl}\hat v_l$, \eqref{eq:dual} and doubling show that $\mathsf t_{kl}$ is comparable to $\pi(s_k,B_{\varrho_k})/\pi(s_l,B_{\varrho_l})$. Moreover $\mathsf i_{k+1}\ge c\,\mathsf i_k$ by~\eqref{eq:Ztail}, $\mathsf i_l\le C\mathsf i_k$ because the supremum of $v^b$ does not increase with $|s|$ after the source, and $c\le\mathsf i_0\le C$ because $\psi$ is bounded above, and below on a cylinder. By~\eqref{eq:gradv} on $]s_k,s_{k-1}[$ with the weight $\exp(3\sqrt{1+y^2/\varrho_k^2})$, and by~\eqref{eq:L2} for $k=0$, $N_k(\hat v_k)\le C$.
 
-\textit{(ii) Contraction for $N$.} Let $w$ be real with $\int w\,\pi(s_k,\cdot)=0$ and $N_k(w)\le1$, and let $l\ge k+2$. By Lemma~\ref{lem:contraction} up to $l-1$ and (i), $|\mathsf T_{l-1,k}w|\le C\theta^{l-k}\mathsf t_{kl}\,e^{-2|y|/\varrho_l}$. The evolution on $]s_l,s_{l-1}[$ keeps this bound up to a constant, and~\eqref{eq:gradv} on this interval gives $N_l(\mathsf T_{l,k}w)\le C\theta^{l-k}\mathsf t_{kl}$.
+\textit{(ii) Contraction for $N$.} Let $w$ be real with $\int w\,\pi(s_k,\cdot)=0$ and $N_k(w)\le1$, and let $l\ge k+2$. By Lemma~\ref{lem:contraction} up to $l-1$ and (i), $|\mathsf T_{l-1,k}w|\le C\theta^{l-k}\mathsf t_{kl}\,e^{-2|y|/\varrho_l}$. The same bound with another constant holds for the solution on $]s_l,s_{l-1}[$, and $N_l(\mathsf T_{l,k}w)\le C\theta^{l-k}\mathsf t_{kl}$ follows from~\eqref{eq:gradv}.
 
 \textit{(iii) Induction.} We show that, for suitable indices $k$, there is $\vartheta_k\in\mathbb C\setminus\{0\}$ with
 \begin{equation}\label{eq:induct}
@@ -759,12 +768,12 @@ if first $n_0$ is large and then $\delta_0$ is small.
 
 Let $\psi_1,\psi_2\in\mathfrak B$, $M_i=M_{\psi_i}$ and $\mathsf F_i(z)=\iint F_z\psi_i\,d\xi\,ds=\int\frac a{a-z}\,\mu_i(da)$, where $\mu_i=\iint\mathsf m_{s,\xi}\,\psi_i\,d\xi\,ds$ is a positive measure on $[\am,\ap]$ with a mass in $[1-\epsilon,1+\epsilon]$. Let $q$ be larger than the exponent of Lemma~\ref{lem:testing}, so that the right side in that lemma is at most $CS^{-1}$.
 
-\textit{Step 1: the ratios are close on $I$.} Let $b\in I$. Since $1\le\frac a{a-b}\le2$ on $[\am,\ap]$, $\frac12\le F_b\le4$. Let $v_i=v^b_{\psi_i}$. By Lemma~\ref{lem:testing} with $s_1=-2S$, $\mathsf F_i(b)$ is comparable to $\int v_i(-2S)\chi=M_i(b)+O(S^{-1})$, and $C^{-1}\le M_i(b)\le C$. We now take $s_1=-S$ and write $S=4^l\varrho_0^2$ with an integer $l$ and $2\le\varrho_0<4$. The function $w=\frac{v_1}{M_1(b)}-\frac{v_2}{M_2(b)}$ satisfies $\int w(s_0,\cdot)\,\pi(s_0,\cdot)=0$ by~\eqref{eq:dual}. It is bounded by $Ce^{-|y|/\varrho_0}$, and $\pi(s_0,B_{\varrho_0})\le CM_i(b)/\inf_{B_{\varrho_0}}v_i(s_0)\le C$. By Lemmas~\ref{lem:contraction} and~\ref{lem:doubling}, $\int|w(-S,y)|\,dy\le C\theta^l\le CS^{-\gamma_0}$ with $\gamma_0\in\ocinterval01$. Hence $\mathsf F_1(b)/M_1(b)$ and $\mathsf F_2(b)/M_2(b)$ differ by at most $CS^{-\gamma_0}$, and
+\textit{Step 1: the ratios are close on $I$.} Let $b\in I$. Since $1\le\frac a{a-b}\le2$ on $[\am,\ap]$, $\frac12\le F_b\le4$. Let $v_i=v^b_{\psi_i}$. By Lemma~\ref{lem:testing} with $s_1=-2S$, $\mathsf F_i(b)$ is comparable to $\int v_i(-2S)\chi=M_i(b)+O(S^{-1})$, and $C^{-1}\le M_i(b)\le C$. We now take $s_1=-S$ and write $S=4^l\varrho_0^2$ with an integer $l$ and $2\le\varrho_0<4$. For the next estimate we may assume that $\beta$ is smooth, because both sides of the result pass to the limit by Lemma~\ref{lem:L2}(d). The function $w=\frac{v_1}{M_1(b)}-\frac{v_2}{M_2(b)}$ satisfies $\int w(s_0,\cdot)\,\pi(s_0,\cdot)=0$ by~\eqref{eq:dual}. It is bounded by $Ce^{-|y|/\varrho_0}$, and $\pi(s_0,B_{\varrho_0})\le CM_i(b)/\inf_{B_{\varrho_0}}v_i(s_0)\le C$. By Lemmas~\ref{lem:contraction} and~\ref{lem:doubling}, $\int|w(-S,y)|\,dy\le C\theta^l\le CS^{-\gamma_0}$ with $\gamma_0\in\ocinterval01$. Hence $\mathsf F_1(b)/M_1(b)$ and $\mathsf F_2(b)/M_2(b)$ differ by at most $CS^{-\gamma_0}$, and
 \begin{equation}\label{eq:onI}
 \Bigl|\log\frac{\mathsf F_1(b)}{\mathsf F_2(b)}-\log\frac{M_1(b)}{M_2(b)}\Bigr|\le C\,S^{-\gamma_0}\qquad(b\in I).
 \end{equation}
 
-\textit{Step 2: two analytic functions.} If $z\notin[\am,\ap]$, then the numbers $\frac a{a-z}$, $a\in[\am,\ap]$, belong to an open half-plane whose boundary contains $0$, because the segment $[\am,\ap]-z$ does not contain $0$. Hence $\mathsf F_i(z)\ne0$, and $z\mathsf F_i(z)$ tends to $-\int a\,\mu_i(da)\ne0$ as $|z|\to+\infty$. The function
+\textit{Step 2: two analytic functions.} This is the third change with respect to~\cite{Rubtsov2026b}, where roots of high order take the place of the logarithm. If $z\notin[\am,\ap]$, then the numbers $\frac a{a-z}$, $a\in[\am,\ap]$, belong to an open half-plane whose boundary contains $0$, because the segment $[\am,\ap]-z$ does not contain $0$. Hence $\mathsf F_i(z)\ne0$, and $z\mathsf F_i(z)$ tends to $-\int a\,\mu_i(da)\ne0$ as $|z|\to+\infty$. The function
 \[
 f(z)=\log\frac{\mathsf F_1(z)}{\mathsf F_2(z)},
 \]
@@ -840,7 +849,7 @@ and $p/\bar p$ may be replaced by $1$ with an error $C\delta^{\alpha_1}$. Theref
 Assume~\eqref{eq:dates}, and let $|\rho|<1$, or $|\rho|=1$ and (R). Within a period the variable $A_k$ does not move, but the conditional law of $A_k$ given $X_{t_k}$ may be irregular at the date itself. The next proposition excludes this. It uses the regularity in the preceding period, which is stated for $L=\sigma^2/V$.
 
 \begin{proposition}[Regularity at a date]\label{prop:date}
-Let $1\le k<n$. Suppose that $L$ has a version with $|L(t,x)-L(t',x')|\le C(\frac{|x-x'|+|t-t'|^{1/2}}{\ell(x)})^{\alpha}$ for $t,t'\in[t_{k-1}\vee\frac{t_1}2,t_k[$. There is $\alpha'>0$ such that, for every function $\psi$ on $[\am,\ap]$ that is bounded by $1$ and has the Lipschitz constant $1$, the function $\Psi(x)=\EE[\psi(A_k)\mid X_{t_k}=x]$ has a version with $|\Psi(x)-\Psi(x')|\le C(|x-x'|/\ell(x))^{\alpha'}$. Consequently, the conditional law of $A_k$ given $X_{t_k}=x$ has a version that is continuous in $x$ for the weak convergence.
+Let $1\le k<n$. Suppose that $L$ has a version with $|L(t,x)-L(t',x')|\le C(\frac{|x-x'|+|t-t'|^{1/2}}{\ell(x)})^{\alpha}$ for $t,t'\in[t_{k-1}\vee\frac{t_1}2,t_k[$. There is $\alpha'>0$ such that, for every function $\psi$ on $[\am,\ap]$ that is bounded by $1$ and has the Lipschitz constant $1$, the function $\bar\psi(x)=\EE[\psi(A_k)\mid X_{t_k}=x]$ has a version with $|\bar\psi(x)-\bar\psi(x')|\le C(|x-x'|/\ell(x))^{\alpha'}$. Consequently, the conditional law of $A_k$ given $X_{t_k}=x$ has a version that is continuous in $x$ for the weak convergence.
 \end{proposition}
 \begin{proof}
 Fix $x$ and $h\le c\,\ell(x)^2$ with $c$ so small that $s=t_k-h\ge t_{k-1}\vee\frac{t_1}2$, and let $\ell=\ell(x)$. Put
@@ -860,15 +869,15 @@ Let $|\rho|=1$. We replace $A_k$ by $A_k^s$. By (R) and the Cauchy--Schwarz ineq
 \end{equation}
 By Lemma~\ref{lem:BM}, the increment $W_{t_k}-W_s=\rho(B_{t_k}-B_s)$ is independent of $\cF_s\vee\widehat\cH$, and $A_k^s$ and $X_s$ are measurable with respect to this $\sigma$-algebra. Given $\cF_s\vee\widehat\cH$, $\widehat X$ is Gaussian with the variance $c_sh$, and the density $\Gamma_\psi$ of $\EE[\psi(A_k^s);\widehat X\in dy]$ satisfies~\eqref{eq:Gamma}.
 
-\textit{Step 3: conclusion.} Let $\alpha_1=\min(\alpha,H)$, or $\alpha_1=\alpha$ for $|\rho|<1$, and choose $\varrho$ by $\varrho=\sqrt h\,(\sqrt h/\ell)^{\alpha_1/4}$. For $\varrho'\in[\frac\varrho2,\varrho]$ and $|x'-x|\le4\varrho$, \eqref{eq:hat}, \eqref{eq:Gamma} and~\eqref{eq:replace} give
+\textit{Step 3: conclusion.} Let $\alpha_3=\min(\alpha,H)$, or $\alpha_3=\alpha$ for $|\rho|<1$, and choose $\varrho$ by $\varrho=\sqrt h\,(\sqrt h/\ell)^{\alpha_3/4}$. For $\varrho'\in[\frac\varrho2,\varrho]$ and $|x'-x|\le4\varrho$, \eqref{eq:hat}, \eqref{eq:Gamma} and~\eqref{eq:replace} give
 \[
-\Bigl|\EE[\psi(A_k)\kappa_{\varrho'}(X-x')]-\Gamma_\psi(x)\Bigr|\le C\,p(t_k,x)\,\Bigl(\frac{\sqrt h}\ell\Bigr)^{\alpha_1/4} .
+\Bigl|\EE[\psi(A_k)\kappa_{\varrho'}(X-x')]-\Gamma_\psi(x)\Bigr|\le C\,p(t_k,x)\,\Bigl(\frac{\sqrt h}\ell\Bigr)^{\alpha_3/4} .
 \]
-Indeed, $\frac h{\varrho^2}(\frac{\sqrt h}\ell)^{\alpha_1}=(\frac{\sqrt h}\ell)^{\alpha_1/2}$, $h^H\frac{\sqrt h}\varrho\le(\frac{\sqrt h}\ell)^{2H-\alpha_1/4}$ and $\frac\varrho{\sqrt h}=(\frac{\sqrt h}\ell)^{\alpha_1/4}$. The same holds for $\psi=1$, and $\EE[\kappa_{\varrho'}(X-x')]$ is comparable to $p(t_k,x)$. Hence the quotients $\EE[\psi(A_k)\kappa_{\varrho'}(X-x')]/\EE[\kappa_{\varrho'}(X-x')]$ with these $\varrho'$ and $x'$ differ by at most $C(\varrho/\ell)^{\alpha'}$ for some $\alpha'>0$. As $\varrho\to0$ they converge to $\Psi(x')$ for almost every $x'$, and the dyadic summation of the proof of Theorem~\ref{thm:regularity} proves the inequality. The last claim follows if we apply it to a countable family of functions $\psi$ whose linear combinations are dense in $C([\am,\ap])$.
+Indeed, $\frac h{\varrho^2}(\frac{\sqrt h}\ell)^{\alpha_3}=(\frac{\sqrt h}\ell)^{\alpha_3/2}$, $h^H\frac{\sqrt h}\varrho\le(\frac{\sqrt h}\ell)^{2H-\alpha_3/4}$ and $\frac\varrho{\sqrt h}=(\frac{\sqrt h}\ell)^{\alpha_3/4}$. The same holds for $\psi=1$, and $\EE[\kappa_{\varrho'}(X-x')]$ is comparable to $p(t_k,x)$. Hence the quotients $\EE[\psi(A_k)\kappa_{\varrho'}(X-x')]/\EE[\kappa_{\varrho'}(X-x')]$ with these $\varrho'$ and $x'$ differ by at most $C(\varrho/\ell)^{\alpha'}$ for some $\alpha'>0$. As $\varrho\to0$ they converge to $\bar\psi(x')$ for almost every $x'$, and the dyadic summation of the proof of Theorem~\ref{thm:regularity} proves the inequality. The last claim follows if we apply it to a countable family of functions $\psi$ whose linear combinations are dense in $C([\am,\ap])$.
 \end{proof}
 
 \begin{proposition}[Regularity in a period]\label{prop:period}
-Under the assumptions of Theorem~\ref{thm:dates}, there are $\alpha>0$ and $C$ such that, in every calibrated model and for $1\le k<n$, $V$ and the functions $G_z$ with $\operatorname{dist}(z,[\am,\ap])\ge\frac14\am$ have versions that satisfy the inequality of Theorem~\ref{thm:regularity} for $t,t'\in[t_k,t_{k+1}[$.
+Under the assumptions of Theorem~\ref{thm:dates}, there are $\alpha>0$ and $C$ such that, in every calibrated model and for $1\le k<n$, $V$ and the functions $G_z$ with $\operatorname{dist}(z,[\am,\ap])\ge\frac14\am$ have versions that satisfy the inequality of Theorem~\ref{thm:regularity} for $t,t'\in[t_k,t_{k+1}[$, and for $t,t'\in[t_{n-1},T]$ if $k=n-1$.
 \end{proposition}
 \begin{proof}
 On $[0,t_1[$, $V=A_0$ and $L=\sigma^2/A_0$ is H\"older continuous. We proceed by induction over $k\ge1$. By the preceding period, Proposition~\ref{prop:date} applies to the functions $\varphi_z$, multiplied by a constant, and $x\mapsto\EE[\varphi_z(A_k)\mid X_{t_k}=x]$ is H\"older continuous. We define $G_z(t,x)$ for $t<t_k$ by $G_z(t,x)=\EE[\varphi_z(A_k)\mid X_{t_k}=x]$ and repeat the proof of Theorem~\ref{thm:regularity} for $\bar t\in\oointerval{t_k}{t_{k+1}}$ with $A_{s_0}$ replaced by $A_k$. Then $g_z=0$. If $\bar t-2S\varrho^2<t_k$, we put
@@ -879,7 +888,7 @@ Here we use the continuous version of the conditional law. For these times $F_b$
 \[
 j_b(\xi)=\frac{p(t_k,x)}{\bar p}\,\EE[\varphi_b(A_k)\mid X_{t_k}=x]-\EE[\varphi_b(A_k)\mid X_{t_k}=\bar x],\qquad x=\bar x+\varrho\xi .
 \]
-By~\eqref{eq:p3} and Proposition~\ref{prop:date}, it is at most $C(S\delta)^{c}$ on $]-2S,2S[$. Proposition~\ref{prop:family} applies as before. In the cylinder of size $\varrho$, the extension of $G_z$ differs from that of the family by at most $C\delta^{c}$, and Steps~2 and~3 of the proof of Theorem~\ref{thm:regularity} give the claim, also at $t=t_k$ by continuity.
+By~\eqref{eq:p3} and Proposition~\ref{prop:date}, it is at most $C(S\delta)^{c}$ on $]-2S,2S[$. Proposition~\ref{prop:family} applies as before. In the cylinder of size $\varrho$, the extension of $G_z$ differs from that of the family by at most $C\delta^{c}$, and Steps~2 and~3 of the proof of Theorem~\ref{thm:regularity} give the claim, also at $t=t_k$ by continuity. Since $A_T=A_{n-1}$, the same proof covers $\bar t=T$.
 \end{proof}
 
 \section{The density of the price given the scenario}\label{sec:density}
@@ -898,7 +907,7 @@ in the sense of distributions in $x$.
 \begin{proof}
 For $f\in C_c^\infty(\R)$, we take the conditional expectation given $\cG'_T$ in It\^o's formula for $f(X_t)$. The integral with respect to $B^\perp$ has the conditional expectation zero, because $B^\perp$ is a Brownian motion for $\cF_t\vee\cG_T'$. By the last claim of Lemma~\ref{lem:BM} and an approximation by step processes, $\EE[\int_0^tf'(X_u)\sqrt{c_u}\,dB_u\mid\cG'_T]=\int_0^t\EE[f'(X_u)\sqrt{c_u}\mid\cG'_u]\,dB_u$. This is~\eqref{eq:SPDE} for measures, with $L\mu_t$ in place of $Lq$. The measure $L\mu_t$ does not depend on the version of $L$. Indeed $\EE[\mu_t]=p(t,\cdot)\,dx$, so that $\mu_t$ almost surely does not charge a given null set.
 
-Let $M^\eps=\kappa_\eps*\mu_t$, and let $F^\eps$ be its primitive minus a fixed smooth function $\mathsf H$ that increases from $0$ to $1$, with $\mathsf H'$ compactly supported. Then $|F^\eps|\le1$, and the tails of $X_t$ show that $\EE\int|F^\eps|^2dx\le C$. By~\eqref{eq:SPDE}, for every $x$,
+Let $M^\eps=\kappa_\eps*\mu_t$, and let $F^\eps$ be its primitive minus a fixed smooth function $\mathsf J$ that increases from $0$ to $1$, with $\mathsf J'$ compactly supported. Then $|F^\eps|\le1$, and the tails of $X_t$ show that $\EE\int|F^\eps|^2dx\le C$. By~\eqref{eq:SPDE}, for every $x$,
 \[
 dF^\eps=\frac12(\partial_x+1)\,\kappa_\eps*(A_tL\mu_t)\,dt-\rho\,\kappa_\eps*(\sqrt{A_tL}\mu_t)\,dB_t .
 \]
@@ -906,10 +915,20 @@ By the Cauchy--Schwarz inequality, $(\kappa_\eps*(\sqrt{A_tL}\mu_t))^2\le M^\eps
 \[
 \frac d{dt}\EE\int|F^\eps|^2dx\le-(1-\rho^2)\,\EE\int M^\eps\,\kappa_\eps*(A_tL\mu_t)\,dx+C ,
 \]
-since $\int\mathsf H'\,\kappa_\eps*(A_tL\mu_t)\,dx\le C$ and $\int|F^\eps|\,\kappa_\eps*(A_tL\mu_t)\,dx\le C$. Hence $\EE\iint|M^\eps|^2\,dx\,dt\le C$ uniformly in $\eps$, and $\mu_t$ has a density in $L^2$.
+since $\int\mathsf J'\,\kappa_\eps*(A_tL\mu_t)\,dx\le C$ and $\int|F^\eps|\,\kappa_\eps*(A_tL\mu_t)\,dx\le C$. Hence $\EE\iint|M^\eps|^2\,dx\,dt\le C$ uniformly in $\eps$, and $\mu_t$ has a density in $L^2$.
 \end{proof}
 
-\paragraph{It\^o's formula for weighted energies.} We shall apply It\^o's formula to integrals $\int\mathsf wF^2dx$, where $F$ is the primitive of a difference $\mathsf u$ of two solutions of equations of the form~\eqref{eq:SPDE}, and $\mathsf w$ is a deterministic weight multiplied by a positive semimartingale whose logarithm has bounded coefficients. This is justified as in the previous proof. For each $x$, the function $\kappa_\eps*F$ satisfies a scalar equation with bounded coefficients. We apply the scalar formula to $\mathsf w(\kappa_\eps*F)^2$, integrate in $x$, and integrate by parts. As $\eps\to0$, all terms converge, because $\mathsf u$ and $F$ are square integrable with respect to $\PP\otimes dt\otimes dx$ on the support of $\mathsf w$. The stochastic integrals have the expectation zero if $\mathsf w$ is bounded. If it is not bounded, we stop when the semimartingale reaches the level $n$, take expectations, and let $n\to+\infty$ by monotone convergence and Fatou's lemma.
+\paragraph{It\^o's formula for weighted energies.} Below, $\mathsf f(t,x)$ is the primitive of a difference of two solutions of equations of the form~\eqref{eq:SPDE}, or the primitive of the product of a solution and of a smooth function. Such a function is bounded and satisfies, in the sense of distributions in $x$,
+\begin{equation}\label{eq:primitive}
+d\mathsf f=\bigl(\tfrac12\partial_x\mathsf a+\mathsf a'\bigr)\,dt+\mathsf b\,dB_t .
+\end{equation}
+Let $\mathsf w(t,x)>0$ be a function that is Lipschitz continuous in $x$, with $d\mathsf w=\mathsf w\,(a\,dt+b\,dB_t)$ and bounded $a$ and $b$ for each $x$. We use the formula
+\begin{equation}\label{eq:weighted}
+\frac d{dt}\,\EE\int\mathsf w\,\mathsf f^2dx=\EE\int\Bigl(-\mathsf a\,\partial_x(\mathsf w\,\mathsf f)+2\mathsf w\,\mathsf f\,\mathsf a'+\mathsf w\,\mathsf b^2+2\mathsf w\,b\,\mathsf f\,\mathsf b+\mathsf w\,a\,\mathsf f^2\Bigr)dx
+\end{equation}
+in its integrated form. Suppose first that $\mathsf w$ and $\partial_x\mathsf w$ are bounded and that $\mathsf f$, $\partial_x\mathsf f$, $\mathsf a$, $\mathsf a'$ and $\mathsf b$ are square integrable with respect to $\PP\otimes dt\otimes dx$ on the support of $\mathsf w$. For each $x$, the function $\kappa_\eps*\mathsf f$ satisfies the scalar equation with the convolutions of the coefficients in~\eqref{eq:primitive}. We apply the scalar It\^o formula to $\mathsf w\,(\kappa_\eps*\mathsf f)^2$, integrate in $x$ and integrate the term with $\partial_x(\kappa_\eps*\mathsf a)$ by parts. As $\eps\to0$, all convolutions converge in the mean square, and~\eqref{eq:weighted} follows. The square integrability always comes from that of the densities in Lemma~\ref{lem:SPDE}.
+
+In Proposition~\ref{prop:conddens} the weight is the product of an integrable function of $x$ and of a process $1/M_t$ that is not bounded, with $\sup_t\EE[1/M_t]<+\infty$. Then we stop when $1/M_t$ reaches the level $n$, take expectations, and let $n\to+\infty$ with Fatou's lemma on the left side and monotone convergence for the integrals on the right side. This gives~\eqref{eq:weighted} with an inequality, which is all that we need. The energy is finite from the beginning because $\mathsf f$ is bounded, or bounded by $M_t$, so that Gronwall's lemma applies.
 
 The first application shows that a calibrated model is determined by its function $V$.
 
@@ -923,7 +942,7 @@ We claim that $\mu_1^\Upsilon=\mu_2^\Upsilon$ on $[s',T]$ if this holds at the t
 \[
 dF=\frac12(\partial_x+1)(A_tL\mathsf u)\,dt-\rho\sqrt{A_tL}\,\mathsf u\,dB_t,
 \]
-It\^o's formula gives
+formula~\eqref{eq:weighted} with $\mathsf w=1$ gives
 \[
 \frac d{dt}\EE\int F^2dx=-(1-\rho^2)\,\EE\int A_tL\,\mathsf u^2dx+\EE\int A_tL\,\mathsf uF\,dx\le C\,\EE\int F^2dx,
 \]
@@ -938,7 +957,7 @@ so that $B^\perp$ is the same measurable function of the other variables in both
 
 \subsection{A bound that does not depend on the scenario}
 
-We assume the hypotheses of Theorem~\ref{thm:continuous}. The density $q$ depends on the scenario and may be large at some points. The next proposition controls it by its own averages. Its constant does not depend on the radius $\delta$. We use that
+We assume the hypotheses of Theorem~\ref{thm:continuous}. The density $q$ depends on the scenario and may be large at some points. The next proposition controls it by its own averages. Its constant does not depend on the radius $\delta$. This is essential, because the proof of Theorem~\ref{thm:continuous} uses averages with the radius $\delta=\nu/(1+2R)$ and lets $R\to+\infty$ for a fixed $\nu$. We use that
 \begin{equation}\label{eq:kappa}
 \frac1{\pi\delta}e^{-|x|/\delta}\le\kappa_\delta(x)\le\frac2{\pi\delta}e^{-|x|/\delta},\qquad\delta|\kappa_\delta'|+\delta^2|\kappa''_\delta|\le C\kappa_\delta .
 \end{equation}
@@ -962,13 +981,13 @@ We write $\bar p=p(t_0,\bar x)$. By~\eqref{eq:p2} and Lemma~\ref{lem:market}, $\
 \begin{equation}\label{eq:telescope}
 n_0\le C\bar p^{1/2},\qquad n_j\le C\bar p^{1/2}+C\sum_{i=1}^j\Bigl(\frac{\lambda_i}\ell\Bigr)^{\alpha}n_{i-1}\quad(j\ge1),
 \end{equation}
-where $\alpha$ is the exponent of Theorem~\ref{thm:regularity}, which we take smaller than the H\"older exponent of $\sigma$, so that it is also valid for $L=\sigma^2/V$. By induction, all the $n_j$ are finite. Since $\lambda_i/\ell\le2^{-i}\nu_0$, for $\nu_0$ small we obtain $n_j\le2C\bar p^{1/2}$ for all $j$. In the steps below, the weights contain the factor $1/M_u$, and It\^o's formula is applied with the stopping argument described before Lemma~\ref{lem:pathlaw}.
+where $\alpha$ is the exponent of Theorem~\ref{thm:regularity}, which we take smaller than the H\"older exponent of $\sigma$, so that it is also valid for $L=\sigma^2/V$. By induction, all the $n_j$ are finite. Since $\lambda_i/\ell\le2^{-i}\nu_0$, for $\nu_0$ small we obtain $n_j\le2C\bar p^{1/2}$ for all $j$. In the steps below, the weights contain the factor $1/M_u$, and \eqref{eq:weighted} is applied with the stopping argument described before Lemma~\ref{lem:pathlaw}.
 
 \textit{Step 1: the largest scale.} Let $k(y)=\kappa_\delta(y-\bar x)$ and $\mathsf R_u(y)=\int_{-\infty}^yk\,q(u,\cdot)\in[0,M_u]$. With $\mathsf j=A_uL(u,\cdot)$, \eqref{eq:SPDE} gives
 \[
 d\mathsf R=\frac12\partial_y(k\,\mathsf j\,q)\,du+\mathsf e_1\,du-\rho\,(k\sqrt{\mathsf j}\,q+\mathsf e_2)\,dB_u,\qquad|\mathsf e_1|\le C(\delta^{-1}kq+\delta^{-2}M),\ |\mathsf e_2|\le C\delta^{-1}M .
 \]
-Let $w(y)=\exp(-\sqrt{1+|y-\bar x|^2/\delta^2})$. It\^o's formula for $\frac1M\int w\mathsf R^2dy$ and an integration by parts give, with $\mathsf R\le M$,
+Let $w(y)=\exp(-\sqrt{1+|y-\bar x|^2/\delta^2})$. Formula~\eqref{eq:weighted} for $\frac1M\int w\mathsf R^2dy$ gives, with $\mathsf R\le M$,
 \begin{align*}
 \frac d{du}\,\EE\,\frac1M\int w\mathsf R^2\,dy&\le-(1-\rho^2)\,\EE\,\frac1M\int w\,\mathsf jk^2q^2\,dy+C\,\EE\,\frac1M\int w\bigl(\delta^{-1}Mkq+\delta^{-2}M^2\bigr)dy\\
 &\le-c\,\EE\,\frac1M\int wk^2q^2\,dy+C\delta^{-1}\,\EE[M_u].
@@ -987,7 +1006,7 @@ With $\mathsf f_1=(\mathsf j-\bar{\mathsf j})q$ and $\mathsf f_2=(\sqrt{\mathsf 
 \[
 dF^{(i)}=\frac12(\partial_y+1)(\bar{\mathsf j}\,\mathsf u^{(i)}+\mathsf f_1)\,du-\rho\,(\sqrt{\bar{\mathsf j}}\,\mathsf u^{(i)}+\mathsf f_2)\,dB_u,\qquad F^{(i)}(u_i)=0 .
 \]
-By It\^o's formula, \eqref{eq:M}, $|w_i'|\le2w_i/\lambda_i$ and $\lambda_i\le\delta$,
+By~\eqref{eq:weighted}, \eqref{eq:M}, $|w_i'|\le2w_i/\lambda_i$ and $\lambda_i\le\delta$,
 \[
 \frac d{du}\EE\,\frac1M\!\int w_i|F^{(i)}|^2\le-c\,\EE\,\frac1M\!\int w_i|\mathsf u^{(i)}|^2+C\,\EE\,\frac1M\!\int w_i(\mathsf f_1^2+\mathsf f_2^2)+C\lambda_i^{-2}\,\EE\,\frac1M\!\int w_i|F^{(i)}|^2 .
 \]
@@ -1022,7 +1041,7 @@ For almost every $(t_0,\bar x)$, the left side converges to a positive multiple 
 
 \subsection{The circle and the weights}\label{ssec:circle}
 
-Let $\cC$ be the circle with the center $\frac12(\am+\ap)$ and the radius $\frac12\ap$. It surrounds $[\am,\ap]$ at the distance $\frac12\am$, and $\operatorname{Re}z\ge\frac12\am$ on $\cC$. We write $\fint$ for the mean over $\cC$ with respect to the length. If $f$ is analytic outside $\cC$ and in a neighborhood of $\cC$, and has the limit $f(\infty)$ at infinity, then
+Let $\cC$ be the circle with the center $\frac12(\am+\ap)$ and the radius $\frac12\ap$. It surrounds $[\am,\ap]$ at the distance $\frac12\am$, and $\operatorname{Re}z\ge\frac12\am$ on $\cC$. In this section and the next one, $\fint\dots|dz|$ is the mean over $\cC$ with respect to the length, that is, the integral divided by the length of $\cC$. If $f$ is analytic outside $\cC$ and in a neighborhood of $\cC$, and has the limit $f(\infty)$ at infinity, then
 \begin{equation}\label{eq:mean}
 \fint f(z)\,|dz|=f(\infty).
 \end{equation}
@@ -1041,6 +1060,8 @@ Since $\varphi_z(a)=1+\frac z{a-z}$ and the two models have the same density $p$
 \mathsf v(t,x)=p\,(V_1-V_2)=\mathsf v^0+\mathsf v^e,
 \]
 where $\mathsf v^0$ is the part with $A_{s_0}$ and $\mathsf v^e$ the part with $A_t-A_{s_0}$.
+
+The weight of the energy contains averages of $m_z^{(2)}$ on a scale proportional to $1/(1+|x|)$, as in~\cite[Section~6]{Rubtsov2026b}.
 
 For $R\ge1$ and $\nu\in\ocinterval01$ let $\delta=\nu/(1+2R)$, so that $\delta\le\nu\,\ell(x)$ for $|x|\le2R$. Let $\chi_R=\chi(\cdot/R)$ with a smooth function $\chi$ that is $1$ on $[-1,1]$ and $0$ outside $[-2,2]$, and let
 \[
@@ -1065,7 +1086,7 @@ There are $c_0,\epsilon_0>0$ and $C$, and $C_\nu$ for each $\nu$, with the follo
 \begin{equation}\label{eq:small}
 \biggl|\frac{m_z^{(2)}(t,x)}{p(t,x)}-\frac{\tilde m_z(t,x)}{\tilde p(t,x)}\biggr|\le\epsilon_0,\qquad\EE_2\bigl[|A_t-A_{s_0}|\mid X_t=x\bigr]\le\epsilon_0,
 \end{equation}
-then $E'\le-c_0\cD+C\,\mathfrak d+C_\nu R^2E+C_\nu e^{-R^2}$ on $[s_0,s_1[$.
+then $E'\le-c_0\cD+C\,\mathfrak d+C_\nu R^2E+C_\nu e^{-R^2}$ almost everywhere on $[s_0,s_1[$.
 \end{proposition}
 \begin{proof}
 We integrate~\eqref{eq:frozen} for both models in $x$, subtract and divide by $z$:
@@ -1076,7 +1097,7 @@ Since $L_1-L_2=\sigma^2\frac{V_2-V_1}{V_1V_2}=-\frac{L_1}{V_2}\cdot\frac{\mathsf
 \begin{equation}\label{eq:Hz}
 \mathsf H_z=zL_1u_z-\frac{L_1}{V_2}\,\frac{\mathsf v}p\,(m_z^{(2)}+g_z^{(2)})+L_1(g_z^{(1)}-g_z^{(2)}).
 \end{equation}
-All the functions $u_z$, $m_z^{(i)}$, $g_z^{(i)}$, $\mathsf v$ and $\mathsf H_z$ are bounded by $Cp$, and $\Phi_z$ is bounded. An integration by parts gives
+All the functions $u_z$, $m_z^{(i)}$, $g_z^{(i)}$, $\mathsf v$ and $\mathsf H_z$ are bounded by $Cp$, and $\Phi_z$ is bounded. On bounded sets of $x$, $\Phi_z$ is therefore square integrable in time with values in $H^1$, and $\partial_t\Phi_z$ with values in the dual space $H^{-1}$. The weight $w_z$ is Lipschitz continuous in $t$ and $x$ and has a compact support. Hence $E$ is absolutely continuous, and by the duality of $H^1$ and $H^{-1}$, for almost every $t$,
 \begin{equation}\label{eq:Eprime}
 E'=-\frac12\operatorname{Re}\fint\!\int w_z\bar u_z\mathsf H_z+\frac12\operatorname{Re}\fint\!\int(w_z-\partial_xw_z)\bar\Phi_z\mathsf H_z+\frac12\fint\!\int\partial_tw_z\,|\Phi_z|^2 .
 \end{equation}
@@ -1127,7 +1148,7 @@ By Lemma~\ref{lem:SPDE},
 \[
 dF=\frac12(\partial_x+1)\bigl(A_tL_1\mathsf u+A_t(L_1-L_2)q_2\bigr)dt-\rho\bigl(\sqrt{A_tL_1}\,\mathsf u+\sqrt{A_t}(\sqrt{L_1}-\sqrt{L_2})q_2\bigr)dB_t .
 \]
-As in~\eqref{eq:M}, $dN=N(a\,dt+b\,dB_t)$ with $|a|\le C\delta^{-2}$ and $|b|\le C\delta^{-1}$, and $|\partial_xN|\le C\delta^{-1}N$. On $[-2R,2R]$, $1/N\le1/\tilde p$ is bounded, so that It\^o's formula for weighted energies (Section~\ref{sec:density}) applies to $\int wF^2/N$. It gives, after an integration by parts and with Young's inequality,
+As in~\eqref{eq:M}, $dN=N(a\,dt+b\,dB_t)$ with $|a|\le C\delta^{-2}$ and $|b|\le C\delta^{-1}$, and $|\partial_xN|\le C\delta^{-1}N$. On $[-2R,2R]$, $1/N\le1/\tilde p$ is bounded, so that~\eqref{eq:weighted} applies to $\int wF^2/N$. It gives, with Young's inequality,
 \[
 e'\le-\frac{1-\rho^2}4\,\EE\int\frac wN\,A_tL_1\,\mathsf u^2+C\,\EE\int\frac wN\,(L_1-L_2)^2q_2^2+C_\nu R^2e+C_\nu e^{-R^2}.
 \]
@@ -1168,7 +1189,7 @@ Consider two calibrated models for which the joint law of the scenario and of th
 \]
 and $s_n$ takes the place of $s_0$ in Section~\ref{sec:comparison}. We claim that, for fixed $\nu$, for $h_0\le h_0(\nu)$ and $R\ge R(\nu,h_0)$, the quantity $\eta$ of Lemma~\ref{lem:energy2} satisfies
 \begin{equation}\label{eq:etabound}
-\eta\le C_\nu\,h_0^{2H'}\qquad\text{in every window.}
+\eta\le C_\nu\,h^{2H'}\le C_\nu\,h_0^{2H'}\qquad\text{in every window.}
 \end{equation}
 The part of $N$ that is equal to $\tilde p$ contributes $C\,\EE[|A_t-A_{s_n}|^2]\le Ch^{2H}$ by~\eqref{eq:H3} and~\eqref{eq:var}. For the other part, let $|x|\le2R$ and $x_j=x+j\delta$ for $j\in\Z$. By~\eqref{eq:kappa},
 \[
@@ -1202,19 +1223,19 @@ The left side does not depend on $R$, so that $F=0$. Thus $q_1=q_2$ and $V_1=V_2
 
 \subsection{Proof of Theorem~\ref{thm:synthesis}}
 
-Existence is Theorem~\ref{thm:companion}(i), and uniqueness is Theorem~\ref{thm:continuous} or~\ref{thm:dates}. The price of a payoff is then a function of the law of the model. Part~(iii) is Theorem~\ref{thm:companion}(ii).
+Existence is Theorem~\ref{thm:companion}(i), and uniqueness is Theorem~\ref{thm:continuous} or~\ref{thm:dates}. In~\cite{PortierParticle} the filtration $(\cF_t)$ need not be complete and right-continuous. If it is not, we replace it by its usual augmentation. Since $(\cG_t)$ is right-continuous, Definition~\ref{def:calibrated}(a) remains true, and the law of $(X,\omega)$ does not change. Hence uniqueness holds in the sense of~\cite{PortierParticle} too. The price of a payoff is then a function of the law of the model. Part~(iii) is Theorem~\ref{thm:companion}(ii).
 
 For part~(ii), let $X^n$ be the price, $V_n$ the conditional mean and $p_n$ the market density for $\sigma_n$. The scenario $\omega$ has the same law for all $n$. Since the constants in (H1) do not depend on $n$, $\sigma_n\to\sigma$ locally uniformly.
 
-\textit{Step 1: compactness.} By Theorem~\ref{thm:regularity}, or by Proposition~\ref{prop:period} in each period, the functions $V_n$ have versions that are H\"older continuous on $[t_*,T]\times[-R,R]$, respectively on $[t_k,t_{k+1}[\,\times[-R,R]$ for $k\ge1$, with constants that do not depend on $n$. In the first period, in which $A$ is deterministic, $V_n(t,\cdot)=A_t$. The coefficients of $X^n$ are bounded, so the laws of $(X^n,\omega)$ are tight. Every subsequence has therefore a further subsequence along which $V_n\to V_*$ uniformly on these sets, and $(X^n,\omega)$ converges in law to some $(X,\omega)$. Since the law of $\omega$ is fixed, $\EE[f(X^n,\omega)]\to\EE[f(X,\omega)]$ for every bounded function $f$ that is measurable and continuous in the path~\cite{JacodMemin1981}.
+\textit{Step 1: compactness.} By Theorem~\ref{thm:regularity}, or by Proposition~\ref{prop:period} in each period, the functions $V_n$ have versions that are H\"older continuous on $[t_*,T]\times[-R,R]$, respectively on $[t_k,t_{k+1}[\,\times[-R,R]$ for $k\ge1$, and for $k=n'-1$ on $[t_{n'-1},T]\times[-R,R]$, where $n'$ is the number of periods, with constants that do not depend on $n$. In the first period, in which $A$ is deterministic, $V_n(t,\cdot)=A_t$. The coefficients of $X^n$ are bounded, so the laws of $(X^n,\omega)$ are tight. Every subsequence has therefore a further subsequence along which $V_n\to V_*$ uniformly on these sets, and $(X^n,\omega)$ converges in law to some $(X,\omega)$. Since the law of $\omega$ is fixed, $\EE[f(X^n,\omega)]\to\EE[f(X,\omega)]$ for every bounded function $f$ that is measurable and continuous in the path~\cite{JacodMemin1981}.
 
 \textit{Step 2: the limit is a calibrated model.} Let $(\cF_t)$ be the complete and right-continuous filtration generated by $X$ and $(\cG_t)$. Let $\Upsilon$ be a bounded continuous function of the path on $[0,t]$, let $\theta$ be bounded and $\cG_t$-measurable, and let $\Psi$ be a bounded function of $\omega$. Then $\EE[\Psi\theta\Upsilon(X^n)]=\EE[\EE[\Psi\mid\cG_t]\,\theta\Upsilon(X^n)]$, and this identity passes to the limit. The filtration $(\cG_t)$ is right-continuous up to null sets, because it is generated by two independent filtrations with this property. Hence Definition~\ref{def:calibrated}(a) follows. Let $L_*=\sigma^2/V_*$ and $c_t=A_tL_*(t,X_t)$. For $f\in C_c^\infty(\R^2)$, It\^o's formula for $f(X^n_t,W_t)$ shows that, for $s<t$,
 \[
 \EE\Bigl[\theta\Upsilon(X^n)\Bigl(f(X^n_t,W_t)-f(X^n_s,W_s)-\int_s^t\bigl(\tfrac12c^n_u(f_{xx}-f_x)+\sqrt{c^n_u}f_{xw}+\tfrac12f_{ww}\bigr)(X^n_u,W_u)\,du\Bigr)\Bigr]=0,
 \]
-where $\theta$ and $\Upsilon$ are now taken at the time $s$ and $c^n_u=A_u\sigma_n^2(u,X^n_u)/V_n(u,X^n_u)$. For almost every $u$, $\sigma_n^2/V_n\to L_*$ locally uniformly in $x$, and $L_*(u,\cdot)$ is continuous. Hence the identity holds in the limit for $(X,\omega)$ and $c$. Therefore $X+\frac12\int c\,du$ is a continuous local martingale with the bracket $\int c\,du$, and its bracket with $W$ is $\int\sqrt c\,du$. The local martingale $X+\frac12\int c\,du-\int\sqrt c\,dW$ has the bracket zero, and it is constant. This is equation~\eqref{eq:model} with $V_*$. Finally, for a bounded continuous function $f$ and almost every $t$, $\EE[A_tf(X^n_t)]=\EE[V_n(t,X^n_t)f(X^n_t)]$ converges to $\EE[A_tf(X_t)]=\EE[V_*(t,X_t)f(X_t)]$, so that $V_*(t,X_t)=\EE[A_t\mid X_t]$.
+where $\theta$ and $\Upsilon$ are now taken at the time $s$ and $c^n_u=A_u\sigma_n^2(u,X^n_u)/V_n(u,X^n_u)$. For almost every $u$, $\sigma_n^2/V_n\to L_*$ locally uniformly in $x$, and $L_*(u,\cdot)$ is continuous. Hence the identity holds in the limit for $(X,\omega)$ and $c$. Therefore $X+\frac12\int c\,du$ is a continuous local martingale with the bracket $\int c\,du$, and its bracket with $W$ is $\int\sqrt c\,du$. The local martingale $X+\frac12\int c\,du-\int\sqrt c\,dW$ has zero quadratic variation, and it is constant. This is equation~\eqref{eq:model} with $V_*$. Finally, for a bounded continuous function $f$ and almost every $t$, $\EE[A_tf(X^n_t)]=\EE[V_n(t,X^n_t)f(X^n_t)]$ converges to $\EE[A_tf(X_t)]=\EE[V_*(t,X_t)f(X_t)]$, so that $V_*(t,X_t)=\EE[A_t\mid X_t]$.
 
-\textit{Step 3: conclusion.} By uniqueness, the limit is the law of the calibrated model for $\sigma$, and $V_*=V$. It does not depend on the subsequence, and the whole sequence converges. The claim on the prices is the continuous mapping theorem.\qed
+\textit{Step 3: conclusion.} By uniqueness, the limit is the law of the calibrated model for $\sigma$, and $V_*=V$. It does not depend on the subsequence, and the whole sequence converges. The claim on the prices follows from the continuous mapping theorem.\qed
 
 \section{Illustration}\label{sec:numerics}
 
@@ -1222,7 +1243,7 @@ By Theorem~\ref{thm:dates}, equation~\eqref{eq:model} has one solution if the vo
 \[
 \sigma(t,x)=0.2\,\bigl(1-\tfrac12\tanh(2x)\bigr)+0.05\,e^{-4t},\qquad T=1,\quad x_0=0.
 \]
-The volatility is that of a one-factor Bergomi model with the parameter $2.5$ for the volatility of the variance and the mean reversion $1$. It is updated every month, and its square is capped at $\am=0.1$ and $\ap=10$. Hence $r=100$, and the largest volatility is ten times the smallest one. Given a function $V$, we simulate $2\times10^5$ paths of~\eqref{eq:model} with ten time steps per month. From these paths we compute the next function $V$ at the nodes of a grid with the spacing $0.0125$. It is the quotient of two sums over the paths, with Gaussian weights of the standard deviation $0.031$ in $x$. Where the weights of less than about twenty paths contribute, we extend the function by a constant. We start once from $V=\am$ and once from $V=\ap$, and we use the same random numbers in all iterations.
+The volatility is that of a one-factor Bergomi model with the parameter $2.5$ for the volatility of the variance and the mean reversion $1$. Its square starts at $1$. It is updated every month, and its square is capped at $\am=0.1$ and $\ap=10$. Hence $r=100$, and the largest volatility is ten times the smallest one. Given a function $V$, we simulate $2\times10^5$ paths of~\eqref{eq:model} with ten time steps per month. From these paths we compute the next function $V$ at the nodes of a grid with the spacing $0.0125$. It is the quotient of two sums over the paths, with Gaussian weights of the standard deviation $0.031$ in $x$. Where the weights of less than about twenty paths contribute, we extend the function by a constant. We show the function $V(t,\cdot)$ at the last time step $t=1-\frac1{120}$. We start once from $V=\am$ and once from $V=\ap$, and we use the same random numbers in all iterations.
 
 \begin{figure}[!ht]
 \centering
@@ -1241,7 +1262,7 @@ The volatility is that of a one-factor Bergomi model with the parameter $2.5$ fo
 \end{tikzpicture}\hfill
 \begin{tikzpicture}
 \begin{axis}[width=0.5\textwidth,height=6.4cm,ymode=log,xmin=-0.74,xmax=0.45,ymin=0.2,ymax=12,
- xlabel={log price $x$},ylabel={$V(1,x)$ for $\rho=-0.7$},
+ xlabel={log price $x$},ylabel={$V(t,x)$ for $\rho=-0.7$},
  ytick={0.2,0.5,1,2,5,10},yticklabels={0.2,0.5,1,2,5,10},
  axis line style={black!60},tick style={black!60},grid=major,grid style={black!10},minor tick style={draw=none},
  tick label style={font=\footnotesize},label style={font=\small},
@@ -1253,18 +1274,18 @@ The volatility is that of a one-factor Bergomi model with the parameter $2.5$ fo
 \addplot[draw=black,line width=1pt,densely dotted] coordinates {(-0.7125,7.4905) (-0.7,7.3581) (-0.6875,7.208) (-0.675,7.0349) (-0.6625,6.8401) (-0.65,6.6345) (-0.6375,6.4347) (-0.625,6.2521) (-0.6125,6.0855) (-0.6,5.9239) (-0.5875,5.7541) (-0.575,5.5672) (-0.5625,5.3592) (-0.55,5.1293) (-0.5375,4.8795) (-0.525,4.6175) (-0.5125,4.3557) (-0.5,4.1075) (-0.4875,3.8814) (-0.475,3.6784) (-0.4625,3.4932) (-0.45,3.3192) (-0.4375,3.1519) (-0.425,2.9901) (-0.4125,2.8346) (-0.4,2.6864) (-0.3875,2.5458) (-0.375,2.4126) (-0.3625,2.2871) (-0.35,2.1689) (-0.3375,2.057) (-0.325,1.9496) (-0.3125,1.8448) (-0.3,1.7415) (-0.2875,1.6403) (-0.275,1.543) (-0.2625,1.4515) (-0.25,1.3667) (-0.2375,1.2882) (-0.225,1.2149) (-0.2125,1.1455) (-0.2,1.0793) (-0.1875,1.0159) (-0.175,0.9554) (-0.1625,0.89792) (-0.15,0.84361) (-0.1375,0.79244) (-0.125,0.74428) (-0.1125,0.69907) (-0.1,0.65692) (-0.0875,0.61813) (-0.075,0.58295) (-0.0625,0.55133) (-0.05,0.52287) (-0.0375,0.49705) (-0.025,0.47339) (-0.0125,0.45162) (0,0.43158) (0.0125,0.41322) (0.025,0.39649) (0.0375,0.38141) (0.05,0.36793) (0.0625,0.35592) (0.075,0.34503) (0.0875,0.33487) (0.1,0.32516) (0.1125,0.31584) (0.125,0.30711) (0.1375,0.29925) (0.15,0.29245) (0.1625,0.2868) (0.175,0.28221) (0.1875,0.27851) (0.2,0.27548) (0.2125,0.27296) (0.225,0.27095) (0.2375,0.26967) (0.25,0.26947) (0.2625,0.27067) (0.275,0.2735) (0.2875,0.27801) (0.3,0.28408) (0.3125,0.2916) (0.325,0.30041) (0.3375,0.3105) (0.35,0.32191) (0.3625,0.33475) (0.375,0.34914) (0.3875,0.36523) (0.4,0.38362) (0.4125,0.4058) (0.425,0.43406)};\addlegendentry{both, iteration 9}
 \end{axis}
 \end{tikzpicture}
-\caption{Iteration from the two guesses $V=\am=0.1$ and $V=\ap=10$. Left: largest difference between the two functions $V(1,x)$ over the interval that contains the central $99\,\%$ of the prices at the time $1$. Right: the two functions on this interval after one and after three iterations. After nine iterations they cannot be distinguished. The first curve that starts from $10$ is constant at the right, because the simulated prices do not reach this region.}
+\caption{Iteration from the two guesses $V=\am=0.1$ and $V=\ap=10$. Left: largest absolute difference between the two functions $V(t,\cdot)$ at the last time step $t=1-\frac1{120}$, over the interval that contains the central $99\,\%$ of the prices at this time. Right: the two functions on this interval after one and after three iterations. After nine iterations they cannot be distinguished. The first curve that starts from $10$ is constant at the right, because the simulated prices do not reach this region.}
 \label{fig:picard}
 \end{figure}
 
-Figure~\ref{fig:picard} shows that the two sequences meet, for $\rho=-1$, $\rho=-0.7$ and $\rho=1$. After one iteration they differ by more than $8$, and after nine iterations by less than $10^{-3}$. This is an observation for one discretized model with a finite number of paths. Our proofs do not show that the iteration converges.
+Figure~\ref{fig:picard} shows that the two sequences meet, for $\rho=-1$, $\rho=-0.7$ and $\rho=1$. After one iteration they differ by more than $8$, and after nine iterations by less than $10^{-4}$. This is an observation for one discretized model with a finite number of paths. Our proofs do not show that the iteration converges.
 
 \FloatBarrier
 \section{Open questions}\label{sec:open}
 
 \begin{enumerate}
-\item \textbf{The initial time.} In continuous time, Theorem~\ref{thm:continuous} reduces uniqueness to an arbitrarily short initial period, as~\cite[Theorem~2.4(i)]{Rubtsov2026b} does for one diffusion factor and for Markov chains. Suppose that the volatility moves from the time $0$ on. For a known initial price, uniqueness is proved for one diffusion factor with $\sqrt r\le\frac{27}4$ and for most Markov chains (Table~\ref{tab:literature}), and it is open in general. If $A_0$ is known, then $V(t,x)$ is close to $A_0$ for small $t$ and $x$ near $x_0$. For $x\ne x_0$, however, the event $\{X_t\approx x\}$ is rare, and the value of $A_t$ on this event is governed by a large deviation problem that contains $V$ itself. If $A_0$ is random, then already the conditional law of $A_0$ given $X_t=x$ depends on $(x-x_0)/\sqrt t$ and has to be found from a fixed-point equation. In both cases one has to show that two calibrated models have the same behavior as $t\to0$. The constants of Theorem~\ref{thm:regularity} are not uniform in this limit.
-\item \textbf{Perfect correlation.} For $|\rho|=1$ in continuous time the regularity theorem holds, but the price given the scenario has no density, and the second energy has no dissipation. Theorem~\ref{thm:dates} covers every grid of dates, with constants that depend on the grid. It needs condition (R), which excludes for example $A_k=f(B_{t_k})$ with a discontinuous function $f$.
+\item \textbf{The initial time.} In continuous time, Theorem~\ref{thm:continuous} reduces uniqueness to an arbitrarily short initial period, as~\cite[Theorem~2.4(i)]{Rubtsov2026b} does for one diffusion factor and for Markov chains if $\sigma$ is smooth. Suppose that the volatility moves from the time $0$ on. For a known initial price, uniqueness is proved for one diffusion factor with $\sqrt r\le\frac{27}4$ and for most Markov chains (Table~\ref{tab:literature}), and it is open in general. If $A_0$ is known, then $V(t,x)$ is close to $A_0$ for small $t$ and $x$ near $x_0$. For $x\ne x_0$, however, the event $\{X_t\approx x\}$ is rare, and the value of $A_t$ on this event is governed by a large deviation problem that contains $V$ itself. If $A_0$ is random, then already the conditional law of $A_0$ given $X_t=x$ depends on $(x-x_0)/\sqrt t$ and has to be found from a fixed-point equation. In both cases one has to show that two calibrated models have the same behavior as $t\to0$. The constants of Theorem~\ref{thm:regularity} are not uniform in this limit.
+\item \textbf{Perfect correlation.} For $|\rho|=1$ in continuous time the regularity theorem holds, but the price given the scenario has no density, and the second energy has no dissipation. Theorem~\ref{thm:dates} covers every grid of dates, with constants that depend on the grid. It needs condition (R), which excludes for example $A_k=f(B_{t_k})$ with a discontinuous function $f$, and volatilities that are not a function of $B$ and of independent noise. We do not know whether uniqueness can fail without this condition.
 \item \textbf{Volatilities without bounds.} The circle around $[\am,\ap]$ and the analytic functions of Section~\ref{sec:family} use $0<\am\le\ap<+\infty$. For the Heston and the Bergomi models without caps, calibrated models exist for every $\rho\in[-1,1]$ as limits of capped models~\cite[Theorem~1.3]{PortierParticle}, but uniqueness is not known for a known initial price. If it were proved, the same theorem would give the convergence of the particle method to the unique model as the caps are removed.
 \item \textbf{Rates.} Theorem~\ref{thm:synthesis} gives the stability of the model and the convergence of the particle method without rates. A quantitative version of the energies would bound the distance of two models by the distance of their local volatilities, and it could be a step towards a rate for the particle method.
 \item \textbf{Integrands without bounds.} Condition (H3) assumes that the integrands $g_j$ are bounded. The rough Heston model, in which the integrand is the square root of the variance, is covered only with caps in its coefficients.
@@ -1273,7 +1294,7 @@ Figure~\ref{fig:picard} shows that the two sequences meet, for $\rho=-1$, $\rho=
 
 \section*{Declarations}
 
-\noindent\textbf{Data and code.} The script of Section~\ref{sec:numerics} accompanies the manuscript. The market is synthetic.
+\noindent\textbf{Data and code.} The script of Section~\ref{sec:numerics} and its results are available at \url{https://github.com/AdrienPortier/lsv-uniqueness-in-law}. The market is synthetic.
 
 \noindent\textbf{Funding.} This work received no external funding.
 
@@ -1281,6 +1302,16 @@ Figure~\ref{fig:picard} shows that the two sequences meet, for $\rho=-1$, $\rho=
 
 \begin{thebibliography}{99}\small
 \setlength{\itemsep}{2pt plus 1pt minus 1pt}
+
+\bibitem{AbergelTachet2010}
+F.~Abergel and R.~Tachet,
+\emph{A nonlinear partial integro-differential equation from mathematical finance},
+Discrete Contin. Dyn. Syst. \textbf{27} (2010), no.~3, 907--917.
+
+\bibitem{BeiglbockHPT2026}
+M.~Beiglb\"ock, M.~Hasenbichler, G.~Pammer, and V.~Tissot-Daguette,
+\emph{Stochastic Knothe--Rosenblatt: light-speed calibration of stochastic local volatility models},
+preprint, arXiv:2609.39256v3 (2026).
 
 \bibitem{Djete2026}
 M.~F.~Djete,

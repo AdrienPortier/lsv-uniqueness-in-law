@@ -19,7 +19,7 @@ In the cases of the uniqueness paper, the calibrated model therefore exists, is 
 
 | Case | Hypotheses on the volatility | Correlation |
 | :--- | :--- | :--- |
-| Volatility updated at fixed dates (Theorem 1.4) | Two positive bounds with an arbitrary ratio. For $\vert\rho\vert=1$, the value at a date is predictable with an error that decreases like a power of the remaining time. | every $\rho\in[-1,1]$ |
+| Volatility updated at fixed dates (Theorem 1.4) | Two positive bounds with an arbitrary ratio. For $\vert\rho\vert=1$, the volatility is a function of its Brownian motion and of independent noise, and its value at a date is predictable with an error that decreases like a power of the remaining time. | every $\rho\in[-1,1]$ |
 | Continuous time (Theorem 1.3) | Two positive bounds with an arbitrary ratio. Diffusions, jump processes and rough volatilities. Deterministic during a first period, which may be arbitrarily short. | $\vert\rho\vert<1$ |
 | Regularity (Theorem 1.2) | As in continuous time, without the first period. At positive times, the conditional law of the volatility given the price is Hölder continuous in every solution. | every $\rho\in[-1,1]$ |
 
@@ -35,7 +35,7 @@ A fixed-point iteration is started from two opposite guesses for the conditional
 | −0.7 | 8.39 | 1.63 | 0.0094 | 0.00009 |
 | 1 | 8.22 | 1.23 | 0.0089 | 0.00002 |
 
-The two sequences meet. This is an observation for one discretized model, and the paper does not prove that the iteration converges. See [Figure 2](paper/lsv-uniqueness-in-law.pdf#page=32).
+The two sequences meet. This is an observation for one discretized model, and the paper does not prove that the iteration converges. See [Figure 2](paper/lsv-uniqueness-in-law.pdf#page=33).
 
 ## Reproducing the results
 
