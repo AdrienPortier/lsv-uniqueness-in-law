@@ -7,7 +7,7 @@ authors:
     given-names: Adrien
     affiliation: "UCLouvain, Belgium"
     orcid: "https://orcid.org/0009-0008-5975-0419"
-repository-code: "https://github.com/AdrienPortier/calibrated-lsv-uniqueness"
+repository-code: "https://github.com/AdrienPortier/lsv-uniqueness-in-law"
 keywords:
   - local-stochastic volatility
   - uniqueness in law
